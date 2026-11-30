@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#151719">
+<title>AC Laboratory | Electrical Engineering</title>
+<style>
+:root{
+  --bg:#151719;--sidebar:#111315;--panel:#1c1f22;--panel-soft:#202428;
+  --border:#30363b;--text:#edf0ed;--muted:#a1aaa7;--subtle:#737e7a;
+  --accent:#d5bd83;--wave:#8fc5c1;--purple:#b8a9d4;--green:#9bc5a5;
+  --orange:#d8a875;--red:#df929b;--radius:13px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:238px;padding:25px 17px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 29px}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #756746;border-radius:11px;color:var(--accent);background:#d5bd8310;flex:none}
+.brand-mark svg{width:20px;height:24px;fill:currentColor}
+.brand h2{font-size:14px;letter-spacing:1.1px;font-weight:700}
+.brand p{font-size:9px;color:var(--subtle);letter-spacing:1.1px;margin-top:4px}
+.nav-label{padding:10px 10px;color:var(--subtle);font-size:9px;font-weight:700;letter-spacing:1.5px}
+.nav-item{width:100%;padding:11px 12px;margin:3px 0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);text-align:left;font-size:12px;transition:.18s}
+.nav-item:hover{background:var(--panel);color:var(--text)}
+.nav-item.active{background:#d5bd8310;border-color:#756746;color:var(--accent)}
+.sidebar-bottom{margin-top:auto;padding:14px 10px 2px;border-top:1px solid var(--border);font-size:10px;line-height:1.9;color:var(--subtle)}
+.main{width:calc(100% - 238px);margin-left:238px;padding:27px 34px 24px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}
+.breadcrumb{font-size:10px;letter-spacing:1px;color:var(--subtle)}
+.system-status,.sim-status{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--border);border-radius:20px;color:var(--muted);font-size:10px;white-space:nowrap}
+.status-dot{width:6px;height:6px;background:var(--green);border-radius:50%}
+.sim-status.running{color:var(--green);border-color:#9bc5a555}
+.sim-status.paused{color:var(--orange);border-color:#d8a87555}
+.sim-status.error{color:var(--red);border-color:#df929b66}
+.page{display:none;animation:fadeIn .22s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.hero{padding:33px 34px;margin-bottom:20px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
+.eyebrow{margin-bottom:13px;color:var(--accent);font-size:9px;letter-spacing:1.8px;font-weight:700}
+.hero h1{max-width:640px;font-size:clamp(27px,4vw,42px);line-height:1.15;font-weight:650;letter-spacing:-1px;margin-bottom:13px}
+.hero h1 span{color:var(--accent)}
+.hero p{max-width:650px;color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:22px}
+.primary-btn{padding:10px 15px;border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:#20211e;font-size:10px;font-weight:800;letter-spacing:.4px}
+.primary-btn:hover{filter:brightness(1.08)}
+.section-title{font-size:22px;font-weight:650;letter-spacing:-.35px;margin-bottom:7px}
+.section-desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:21px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:26px}
+.stat-card,.module-card,.panel,.theory-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
+.stat-card{padding:16px}
+.stat-card small{font-size:9px;color:var(--subtle);letter-spacing:.8px}
+.stat-card h2{font-size:22px;margin:11px 0 4px;font-weight:650}
+.stat-card p{font-size:10px;color:var(--accent)}
+.subheading{font-size:16px;margin:0 0 7px;font-weight:600}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.module-card{padding:18px;cursor:pointer;transition:.18s}
+.module-card:hover{border-color:#756746;transform:translateY(-2px)}
+.module-symbol{width:30px;height:30px;margin-bottom:14px;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;color:var(--accent);font-size:15px}
+.module-card h3{font-size:12px;margin-bottom:7px;font-weight:650}
+.module-card p{font-size:10px;line-height:1.7;color:var(--muted)}
+.panel{padding:19px}
+.panel h3{font-size:13px;font-weight:650;margin-bottom:6px}
+.panel-desc{font-size:10px;line-height:1.65;color:var(--muted)}
+.two-column{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:14px;margin-bottom:15px;align-items:start}
+.wave-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.wave-canvas{display:block;width:100%;height:315px;background:#12191d;border:1px solid #2c363a;border-radius:8px;touch-action:none}
+.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:11px;font-size:9px;color:var(--muted)}
+.legend-item{display:flex;align-items:center;gap:5px}
+.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.cursor-panel{margin-top:15px;padding:12px;background:#171c1f;border:1px solid var(--border);border-radius:9px}
+.control-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px;font-size:10px;color:var(--muted)}
+.control-head strong{color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:ew-resize}
+input[type=range]:disabled{opacity:.42;cursor:not-allowed}
+.hint{display:block;margin-top:7px;color:var(--subtle);font-size:9px;line-height:1.6}
+.measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.measure-card,.result-box{min-width:0;padding:11px;background:#171c1f;border:1px solid var(--border);border-radius:8px}
+.measure-card small,.result-box small{display:block;color:var(--subtle);font-size:8px;letter-spacing:.55px;line-height:1.5}
+.measure-card strong{display:block;margin-top:5px;color:var(--wave);font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.measure-note{margin-top:10px;padding:10px 11px;border-left:2px solid var(--purple);background:#b8a9d40b;border-radius:5px;color:var(--muted);font-size:9px;line-height:1.7}
+.control-group{margin:17px 0}
+.control-head label{color:var(--text)}
+.unit{font-size:9px;color:var(--subtle)}
+.control-group input[type=text]{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:7px;outline:none;background:#14191c;color:var(--text);font-size:12px}
+.control-group input[type=text]:focus{border-color:var(--accent)}
+.control-group input[type=text].invalid{border-color:var(--red)}
+.input-hint{display:block;margin-top:5px;min-height:13px;font-size:9px;color:var(--subtle)}
+.input-hint.error{color:var(--red)}
+.error-box{display:none;padding:10px 12px;margin:0 0 12px;border:1px solid #df929b66;border-radius:8px;background:#df929b0d;color:#f0c7cc;font-size:10px;line-height:1.6}
+.error-box.visible{display:block}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.result-box h2{margin-top:6px;font-size:17px;color:var(--wave);font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result-box.full{margin-top:8px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:17px}
+.control-btn{padding:10px 7px;border:1px solid var(--border);border-radius:7px;background:#24292c;color:var(--text);font-size:9px;font-weight:750;letter-spacing:.2px}
+.control-btn:hover:not(:disabled){border-color:var(--accent)}
+.control-btn.start{background:var(--accent);border-color:var(--accent);color:#20211e}
+.control-btn.reset{background:#252329}
+.control-btn:disabled{opacity:.38;cursor:not-allowed}
+.sim-note{margin-top:11px;color:var(--subtle);font-size:9px;line-height:1.7}
+.equation{margin-top:10px;padding:12px;background:#171c1f;border-left:2px solid var(--purple);border-radius:6px;color:#d8d0e7;font:13px Georgia,serif;overflow-wrap:anywhere}
+.analysis{margin-top:13px;color:var(--muted);font-size:10px;line-height:1.8}
+.theory-card{padding:19px;margin-bottom:12px}
+.theory-card h3{font-size:13px;color:var(--accent);margin-bottom:10px}
+.theory-card p{font-size:11px;line-height:1.85;color:#c0c8c3;margin-bottom:8px}
+.formula{margin:11px 0;padding:12px;background:#151a1d;border-left:2px solid var(--wave);border-radius:6px;text-align:center;color:#dce9e5;font:15px Georgia,serif}
+.guide-list{padding-left:19px}
+.guide-list li{padding-left:2px;margin:7px 0;color:#c0c8c3;font-size:11px;line-height:1.8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.footer{margin-top:35px;padding:17px 0 4px;border-top:1px solid var(--border);text-align:center;color:var(--subtle);font-size:9px;line-height:1.9}
+.footer strong{color:var(--accent);letter-spacing:1px}
+@media(max-width:1050px){.two-column{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.sidebar{position:relative;width:100%;height:auto;padding:12px 13px;border-right:0;border-bottom:1px solid var(--border)}.brand{padding:2px 5px 12px}.nav-label,.sidebar-bottom{display:none}.sidebar nav{display:flex;gap:4px;overflow-x:auto}.nav-item{width:auto;white-space:nowrap;padding:9px 10px;margin:0;font-size:10px}.main{width:100%;margin:0;padding:20px 15px}.topbar{margin-bottom:21px}.hero{padding:25px 21px}.module-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.stats-grid{gap:8px}.stat-card{padding:13px}.module-grid,.about-grid{grid-template-columns:1fr}.wave-canvas{height:260px}.measure-grid{grid-template-columns:1fr 1fr}.section-title{font-size:20px}.hero h1{font-size:29px}.panel{padding:14px}}
+
+
+/* =====================================================
+   SIMULASI AC — TATA LETAK MINIMALIS GAYA LABORATORIUM
+===================================================== */
+#simulation .sim-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:15px}
+#simulation .sim-kicker{font-size:9px;letter-spacing:1.7px;color:#9a8354;font-weight:800;margin-bottom:7px}
+#simulation .section-title{color:var(--text);margin-bottom:5px}
+#simulation .section-desc{margin-bottom:0;max-width:650px}
+#simulation .sim-status{margin-top:5px;background:#fff}
+#simulation .simulator-ui{overflow:hidden;border:1px solid #dce2e7;border-radius:12px;background:#f5f7f9;color:#1d2938;box-shadow:0 5px 18px #0000000b}
+#simulation .simulator-body{display:grid;grid-template-columns:minmax(0,1fr) 344px;min-height:630px}
+#simulation .sim-viewport{min-width:0;padding:14px 15px 13px;background:#fbf7ee;border-right:1px solid #dfe4e8;display:flex;flex-direction:column}
+#simulation .sim-viewport-top{height:27px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+#simulation .sim-breadcrumb{font-size:9px;color:#647184;letter-spacing:.35px}
+#simulation .sim-breadcrumb span{padding:0 5px;color:#9aa5b1}
+#simulation .plot-window-label{font-size:8px;letter-spacing:.8px;color:#8b948e;white-space:nowrap}
+#simulation .sim-plot-wrap{position:relative;flex:1;min-height:420px}
+#simulation .wave-canvas{display:block;width:100%;height:100%;min-height:420px;background:#fbf7ee;border:0;border-radius:4px;touch-action:none;cursor:default}
+#simulation .sim-data-float{position:absolute;top:12px;right:12px;width:min(245px,45%);padding:11px 13px;background:#ffffffed;border:1px solid #dfe5e9;border-radius:9px;box-shadow:0 2px 8px #27364a0b;pointer-events:none}
+#simulation .sim-data-title{font-size:9px;font-weight:800;letter-spacing:1px;color:#59677a;padding-bottom:8px;border-bottom:1px solid #e8edf0}
+#simulation .sim-data-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:10px 0}
+#simulation .sim-data-grid small{display:block;font-size:8px;color:#89939f;margin-bottom:3px}
+#simulation .sim-data-grid strong{display:block;font-size:11px;color:#25384d;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#simulation .sim-data-footer{display:flex;justify-content:space-between;border-top:1px solid #e8edf0;padding-top:7px;font-size:9px;color:#89939f}
+#simulation .sim-data-footer strong{color:#25384d}
+#simulation .sim-plot-caption{display:flex;flex-wrap:wrap;gap:12px;margin:8px 1px 12px;font-size:8px;color:#6e7986}
+#simulation .sim-plot-caption span{display:inline-flex;align-items:center;gap:5px}
+#simulation .legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+#simulation .sim-cursor-control{display:grid;grid-template-columns:1fr auto;gap:7px 10px;padding:10px 12px;background:#fff;border:1px solid #e0e5e9;border-radius:8px}
+#simulation .sim-cursor-control label{font-size:9px;color:#526174}
+#simulation .sim-cursor-control strong{font-size:9px;color:#2d70b7}
+#simulation .sim-cursor-control input{grid-column:1/-1;width:100%;accent-color:#367fc0}
+#simulation .sim-cursor-control small{grid-column:1/-1;font-size:8px;line-height:1.55;color:#89939f}
+#simulation .sim-inspector{display:flex;flex-direction:column;gap:10px;padding:12px;background:#f5f7f9;min-width:0}
+#simulation .inspector-card{background:#fff;border:1px solid #e0e6eb;border-radius:10px;padding:13px 14px;color:#273548;box-shadow:0 1px 2px #21304405}
+#simulation .inspector-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+#simulation .inspector-heading h3{margin:0;font-size:13px;font-weight:650;color:#273548}
+#simulation .inspector-icon{font-size:18px;color:#8a9aaa}
+#simulation .time-readout{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px;font-size:10px;color:#657386}
+#simulation .time-readout strong{font-size:14px;font-weight:700;color:#273548;font-variant-numeric:tabular-nums}
+#simulation .range-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;font-size:9px;color:#526174}
+#simulation .range-heading strong{color:#2e78ba}
+#simulation .inspector-card input[type=range]{width:100%;accent-color:#317dc0;cursor:pointer}
+#simulation .range-scale{display:flex;justify-content:space-between;margin-top:4px;color:#8a96a3;font-size:8px}
+#simulation .inspector-hint{margin-top:8px;color:#89939f;font-size:8px;line-height:1.5}
+#simulation .inspector-card details{padding:0}
+#simulation .inspector-card summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer;font-size:13px;font-weight:650;color:#273548}
+#simulation .inspector-card summary::-webkit-details-marker{display:none}
+#simulation .summary-chevron{font-size:17px;color:#8798aa;transition:transform .2s}
+#simulation details[open] .summary-chevron{transform:rotate(180deg)}
+#simulation .parameter-fields{padding-top:13px}
+#simulation .parameter-field{margin-bottom:12px}
+#simulation .parameter-field:last-of-type{margin-bottom:3px}
+#simulation .parameter-field>label{display:block;margin-bottom:6px;font-size:9px;color:#59677a}
+#simulation .input-with-unit{display:flex;align-items:center;gap:8px}
+#simulation .input-with-unit input{width:100%;min-width:0;padding:8px 9px;background:#fbfcfd;border:1px solid #dfe5e9;border-radius:6px;color:#253448;font-size:11px;outline:none}
+#simulation .input-with-unit input:focus{border-color:#76a6cf;box-shadow:0 0 0 2px #76a6cf22}
+#simulation .input-with-unit input.invalid{border-color:#d9828d;background:#fff9fa}
+#simulation .input-with-unit span{width:25px;color:#84909d;font-size:9px}
+#simulation .input-hint{display:block;min-height:11px;margin-top:4px;color:#9aa4af;font-size:8px}
+#simulation .input-hint.error{color:#c85d6b}
+#simulation .error-box{display:none;padding:9px 10px;margin-top:8px;border:1px solid #e7a0a8;border-radius:7px;background:#fff4f5;color:#a6404d;font-size:9px;line-height:1.5}
+#simulation .error-box.visible{display:block}
+#simulation .settings-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 9px;padding-top:14px}
+#simulation .setting-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:9px;color:#59677a;cursor:pointer}
+#simulation .setting-row input{position:absolute;opacity:0;pointer-events:none}
+#simulation .setting-row i{position:relative;width:28px;height:16px;flex:none;background:#d5dce3;border-radius:20px;transition:.18s}
+#simulation .setting-row i:after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;background:#fff;border-radius:50%;box-shadow:0 1px 2px #0002;transition:.18s}
+#simulation .setting-row input:checked+i{background:#347fc0}
+#simulation .setting-row input:checked+i:after{left:14px}
+#simulation .result-card{padding-bottom:11px}
+#simulation .inspector-tag{padding:4px 6px;border-radius:4px;background:#eef4f8;color:#65819a;font-size:7px;letter-spacing:.7px}
+#simulation .result-list{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#simulation .result-list>div{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid #edf0f2;min-width:0}
+#simulation .result-list span{font-size:8px;color:#89939f}
+#simulation .result-list strong{font-size:11px;color:#327f87;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#simulation .analysis{margin-top:8px;padding-top:8px;border-top:1px solid #edf0f2;color:#758190;font-size:8px;line-height:1.55}
+#simulation .equation{margin-top:7px;padding:8px 9px;border-left:2px solid #a28ac4;border-radius:5px;background:#f7f4fb;color:#625579;font-size:10px}
+#simulation .sim-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 15px;border-top:1px solid #e0e5e9;background:#fff}
+#simulation .toolbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#simulation .toolbar-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:86px;padding:9px 12px;border:1px solid #dce3e9;border-radius:7px;background:#fff;color:#526174;font-size:10px;font-weight:650;transition:.15s}
+#simulation .toolbar-btn span{font-size:13px}
+#simulation .toolbar-btn:hover:not(:disabled){border-color:#8ab2d4;background:#f4f8fb}
+#simulation .toolbar-btn.primary{background:#eaf3fb;border-color:#d9e9f7;color:#2877bd}
+#simulation .toolbar-btn:disabled{opacity:.4;cursor:not-allowed}
+#simulation .toolbar-note{display:flex;align-items:center;gap:7px;color:#8a96a3;font-size:8px}
+#simulation .toolbar-live-dot{width:6px;height:6px;border-radius:50%;background:#8bbd9b}
+@media(max-width:1150px){#simulation .simulator-body{grid-template-columns:minmax(0,1fr) 310px}#simulation .sim-inspector{padding:10px}#simulation .sim-viewport{padding:12px}}
+@media(max-width:900px){#simulation .simulator-body{grid-template-columns:1fr}#simulation .sim-viewport{border-right:0;border-bottom:1px solid #dfe4e8}#simulation .sim-plot-wrap{min-height:380px}#simulation .wave-canvas{min-height:380px}#simulation .sim-inspector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#simulation .result-card{grid-column:1/-1}}
+@media(max-width:560px){#simulation .sim-page-heading{align-items:flex-start}#simulation .sim-page-heading .sim-status{font-size:8px;padding:6px 8px}#simulation .sim-inspector{display:flex}#simulation .sim-plot-wrap{min-height:340px}#simulation .wave-canvas{min-height:340px}#simulation .sim-data-float{width:185px;padding:8px 9px;top:8px;right:6px}#simulation .sim-data-grid{gap:7px 9px}#simulation .sim-data-grid strong{font-size:9px}#simulation .sim-plot-caption{gap:7px}#simulation .sim-toolbar{align-items:flex-start;flex-direction:column}#simulation .toolbar-note{padding-left:2px}#simulation .toolbar-btn{min-width:75px;padding:9px 10px}#simulation .sim-cursor-control{padding:9px}}
+
+
+/* =====================================================
+   TAMBAHAN RLC — mengikuti sistem visual AC Laboratory
+   (tidak mengubah style halaman yang sudah ada)
+===================================================== */
+.rlc-calculator-layout{grid-template-columns:minmax(280px,.88fr) minmax(0,1.12fr)}
+.rlc-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px;margin-top:18px}
+.rlc-field label,.rlc-sim-field label{display:block;margin-bottom:6px;color:var(--muted);font-size:10px}
+.rlc-input-unit{display:flex;align-items:center;gap:7px}
+.rlc-input-unit input{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--border);border-radius:7px;background:#14191c;color:var(--text);font-size:12px;outline:none}
+.rlc-input-unit input:focus{border-color:var(--accent)}
+.rlc-input-unit input.invalid{border-color:var(--red)}
+.rlc-input-unit span{min-width:42px;color:var(--subtle);font-size:10px}
+.rlc-error{display:none;margin-top:10px;padding:9px 10px;border:1px solid #df929b66;border-radius:7px;background:#df929b0d;color:#f0c7cc;font-size:10px;line-height:1.6}
+.rlc-error.visible{display:block}
+.rlc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.rlc-secondary-btn{padding:10px 12px;border:1px solid var(--border);border-radius:7px;background:#24292c;color:var(--text);font-size:10px;font-weight:700}
+.rlc-secondary-btn:hover{border-color:var(--accent)}
+.rlc-note{margin-top:13px;color:var(--subtle);font-size:9px;line-height:1.7}
+.rlc-result-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.rlc-result-tag{display:inline-block;padding:5px 7px;border-radius:5px;background:#9bc5a51a;color:var(--green);font-size:8px;letter-spacing:.5px;font-weight:800;white-space:nowrap}
+.rlc-result-tag.inductive{background:#d8a8751a;color:var(--orange)}
+.rlc-result-tag.capacitive{background:#8fc5c11a;color:var(--wave)}
+.rlc-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rlc-component-voltage{margin-top:12px;padding:11px 12px;border:1px solid var(--border);border-radius:8px;background:#171c1f}
+.rlc-component-voltage h4{margin-bottom:8px;color:var(--muted);font-size:10px;font-weight:650}
+.rlc-component-voltage>div{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #30363b;color:var(--subtle);font-size:10px}
+.rlc-component-voltage strong{color:var(--wave);font-variant-numeric:tabular-nums}
+.rlc-analysis{margin-top:11px;color:var(--muted);font-size:10px;line-height:1.7}
+.rlc-equation{margin-top:10px;padding:10px 12px;border-left:2px solid var(--purple);border-radius:6px;background:#b8a9d40b;color:#d8d0e7;font:12px Georgia,serif;line-height:1.6;overflow-wrap:anywhere}
+
+.rlc-simulator-ui{overflow:hidden;border:1px solid #dce2e7;border-radius:12px;background:#f5f7f9;color:#1d2938;box-shadow:0 5px 18px #0000000b}
+.rlc-simulator-body{display:grid;grid-template-columns:minmax(0,1fr) 344px;min-height:650px}
+.rlc-sim-viewport{min-width:0;padding:14px 15px 13px;background:#fbf7ee;border-right:1px solid #dfe4e8;display:flex;flex-direction:column}
+.rlc-circuit-card{padding:9px 13px 5px;margin:4px 0 9px;border:1px solid #e5e0d7;border-radius:8px;background:#fffdf8}
+.rlc-circuit-title{margin-bottom:2px;color:#82909b;font-size:8px;font-weight:800;letter-spacing:1px}
+.rlc-circuit-card svg{display:block;width:100%;height:76px}
+.rlc-wave-wrap{position:relative;min-height:335px;flex:1;border:1px solid #eee7da;border-radius:7px;background:#fbf7ee;overflow:hidden}
+#rlcCanvas{display:block;width:100%;height:100%;min-height:335px;touch-action:pan-y}
+.rlc-float-data{position:absolute;top:9px;right:9px;width:min(220px,44%);padding:9px 11px;background:#ffffffed;border:1px solid #dfe5e9;border-radius:8px;box-shadow:0 2px 8px #27364a0b;pointer-events:none}
+.rlc-float-data .sim-data-title{font-size:8px;font-weight:800;letter-spacing:.8px;color:#59677a;padding-bottom:6px;border-bottom:1px solid #e8edf0}
+.rlc-float-data .sim-data-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;padding:8px 0 1px}
+.rlc-float-data .sim-data-grid small{display:block;font-size:7px;color:#89939f;margin-bottom:2px}
+.rlc-float-data .sim-data-grid strong{display:block;font-size:9px;color:#25384d;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rlc-sim-viewport .sim-plot-caption{display:flex;flex-wrap:wrap;gap:12px;margin:8px 1px 7px;font-size:8px;color:#6e7986}
+.rlc-wave-note{padding:8px 10px;border:1px solid #e0e5e9;border-radius:6px;background:#fff;color:#87929e;font-size:8px;line-height:1.55}
+.rlc-sim-inspector{display:flex;flex-direction:column;gap:10px;padding:12px;background:#f5f7f9;min-width:0}
+.rlc-inspector-card{background:#fff;border:1px solid #e0e6eb;border-radius:10px;padding:13px 14px;color:#273548;box-shadow:0 1px 2px #21304405}
+.rlc-inspector-card .inspector-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.rlc-inspector-card .inspector-heading h3{margin:0;font-size:13px;font-weight:650;color:#273548}
+.rlc-inspector-card .time-readout{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px;font-size:10px;color:#657386}
+.rlc-inspector-card .time-readout strong{font-size:14px;font-weight:700;color:#273548;font-variant-numeric:tabular-nums}
+.rlc-inspector-card .range-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;font-size:9px;color:#526174}
+.rlc-inspector-card .range-heading strong{color:#2e78ba}
+.rlc-inspector-card input[type=range]{width:100%;accent-color:#317dc0;cursor:pointer}
+.rlc-inspector-card .range-scale{display:flex;justify-content:space-between;margin-top:4px;color:#8a96a3;font-size:8px}
+.rlc-inspector-card .inspector-hint{margin-top:8px;color:#89939f;font-size:8px;line-height:1.5}
+.rlc-inspector-card details{padding:0}
+.rlc-inspector-card summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer;font-size:13px;font-weight:650;color:#273548}
+.rlc-inspector-card summary::-webkit-details-marker{display:none}
+.rlc-sim-fields{padding-top:13px}
+.rlc-sim-field{margin-bottom:10px}
+.rlc-sim-field .rlc-input-unit input{padding:8px 9px;background:#fbfcfd;border-color:#dfe5e9;color:#253448;font-size:11px}
+.rlc-sim-field .rlc-input-unit span{color:#84909d;font-size:9px}
+.rlc-sim-field label{color:#59677a;font-size:9px}
+.rlc-sim-fields .rlc-error{color:#a6404d;background:#fff4f5;border-color:#e7a0a8;font-size:9px}
+.rlc-sim-results{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.rlc-sim-results>div{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid #edf0f2;min-width:0}
+.rlc-sim-results span{font-size:8px;color:#89939f}
+.rlc-sim-results strong{font-size:10px;color:#327f87;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rlc-sim-analysis{margin-top:8px;padding-top:8px;border-top:1px solid #edf0f2;color:#758190;font-size:8px;line-height:1.55}
+.rlc-sim-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 15px;border-top:1px solid #e0e5e9;background:#fff}
+.rlc-sim-toolbar .toolbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rlc-sim-toolbar .toolbar-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:86px;padding:9px 12px;border:1px solid #dce3e9;border-radius:7px;background:#fff;color:#526174;font-size:10px;font-weight:650;transition:.15s}
+.rlc-sim-toolbar .toolbar-btn span{font-size:13px}
+.rlc-sim-toolbar .toolbar-btn:hover:not(:disabled){border-color:#8ab2d4;background:#f4f8fb}
+.rlc-sim-toolbar .toolbar-btn.primary{background:#eaf3fb;border-color:#d9e9f7;color:#2877bd}
+.rlc-sim-toolbar .toolbar-btn:disabled{opacity:.4;cursor:not-allowed}
+.rlc-sim-toolbar .toolbar-note{display:flex;align-items:center;gap:7px;color:#8a96a3;font-size:8px}
+.rlc-simulation-explain{margin-top:14px}
+/* Kursor ukur RLC: aktif saat simulasi dijeda */
+.rlc-cursor-control{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center;margin:8px 0 9px;padding:10px 12px;background:#fff;border:1px solid #e0e5e9;border-radius:7px}
+.rlc-cursor-control label{font-size:9px;color:#526174}
+.rlc-cursor-control strong{font-size:9px;color:#2d70b7;font-variant-numeric:tabular-nums}
+.rlc-cursor-control input{grid-column:1/-1;width:100%;accent-color:#317dc0;cursor:ew-resize}
+.rlc-cursor-control input:disabled{opacity:.42;cursor:not-allowed}
+.rlc-cursor-control small{grid-column:1/-1;font-size:8px;line-height:1.55;color:#89939f}
+#rlcCanvas{touch-action:none;cursor:crosshair}
+#rlcCanvas.cursor-locked{cursor:default}
+@media(max-width:1150px){.rlc-simulator-body{grid-template-columns:minmax(0,1fr) 310px}.rlc-sim-inspector{padding:10px}.rlc-sim-viewport{padding:12px}}
+@media(max-width:900px){.rlc-simulator-body{grid-template-columns:1fr}.rlc-sim-viewport{border-right:0;border-bottom:1px solid #dfe4e8}.rlc-wave-wrap{min-height:320px}.rlc-sim-inspector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.rlc-sim-inspector>section:last-child{grid-column:1/-1}.rlc-sim-inspector>details{grid-column:1/-1}}
+@media(max-width:700px){.rlc-calculator-layout{grid-template-columns:1fr}.rlc-field-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rlc-sim-inspector{display:flex}.rlc-wave-wrap{min-height:290px}.rlc-float-data{width:175px;padding:7px 8px}.rlc-sim-toolbar{align-items:flex-start;flex-direction:column}.rlc-sim-toolbar .toolbar-btn{min-width:75px;padding:9px 10px}.rlc-field-grid{grid-template-columns:1fr}.rlc-result-heading{flex-direction:column}.rlc-results-grid{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark" aria-label="Logo petir"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M14.2.8 3.8 15h6.8L9.4 27.2 20.5 11.5h-7L14.2.8Z"/></svg></div>
+    <div><h2>AC LABORATORY</h2><p>VIRTUAL ELECTRICAL LAB</p></div>
+  </div>
+  <div class="nav-label">MENU</div>
+  <nav aria-label="Navigasi utama">
+    <button class="nav-item active" data-page="dashboard">⌂ &nbsp;Dashboard</button>
+    <button class="nav-item" data-page="theory">▤ &nbsp;Materi Teori</button>
+    <button class="nav-item" data-page="simulation">∿ &nbsp;Simulasi AC</button>
+    <button class="nav-item" data-page="rlcCalculator">⌗ &nbsp;Kalkulator RLC</button>
+    <button class="nav-item" data-page="rlcSimulation">∿ &nbsp;Simulasi RLC</button>
+    <button class="nav-item" data-page="guide">ⓘ &nbsp;Panduan</button>
+    <button class="nav-item" data-page="about">◎ &nbsp;Tentang</button>
+  </nav>
+  <div class="sidebar-bottom">AC LABORATORY v2.2<br>Electrical Engineering Learning System<br>© 2026 Educational Project</div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="breadcrumb" id="breadcrumb">AC LABORATORY / DASHBOARD</div>
+    <div class="system-status"><span class="status-dot"></span>SYSTEM READY</div>
+  </div>
+
+  <section class="page active" id="dashboard">
+    <div class="hero">
+      <div class="eyebrow">INTERACTIVE ELECTRICAL LEARNING SYSTEM</div>
+      <h1>Explore the World of <span>Alternating Current</span></h1>
+      <p>Pelajari prinsip arus bolak-balik melalui visualisasi gelombang, perubahan parameter listrik, dan perhitungan rangkaian AC dalam satu laboratorium virtual.</p>
+      <button class="primary-btn" onclick="showPage('simulation')">BUKA SIMULASI &nbsp;→</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><small>JENIS ARUS</small><h2>AC</h2><p>Alternating Current</p></div>
+      <div class="stat-card"><small>FREKUENSI REFERENSI</small><h2>50 Hz</h2><p>Sistem tenaga Indonesia</p></div>
+      <div class="stat-card"><small>TEGANGAN RMS</small><h2>220 V</h2><p>Nilai referensi ilustratif</p></div>
+      <div class="stat-card"><small>MODUL PEMBELAJARAN</small><h2>03</h2><p>Materi dan simulasi</p></div>
+    </div>
+    <h2 class="subheading">Modul Pembelajaran</h2>
+    <p class="section-desc">Pilih bagian yang ingin dipelajari.</p>
+    <div class="module-grid">
+      <div class="module-card" onclick="showPage('theory')"><div class="module-symbol">01</div><h3>Dasar Arus Bolak-Balik</h3><p>Pengertian AC, amplitudo, periode, frekuensi, dan nilai efektif.</p></div>
+      <div class="module-card" onclick="showPage('simulation')"><div class="module-symbol">02</div><h3>Simulasi Gelombang AC</h3><p>Amati pengaruh Vm, frekuensi, dan sudut fase terhadap gelombang.</p></div>
+      <div class="module-card" onclick="showPage('theory')"><div class="module-symbol">03</div><h3>Karakteristik Rangkaian</h3><p>Mengenal resistor, induktor, kapasitor, impedansi, dan daya AC.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="theory">
+    <h2 class="section-title">Materi Teori Arus Bolak-Balik</h2>
+    <p class="section-desc">Konsep dasar yang digunakan dalam analisis dan simulasi rangkaian AC.</p>
+    <div class="theory-card"><h3>01. Pengertian Arus Bolak-Balik (AC)</h3><p>Arus bolak-balik atau Alternating Current merupakan arus listrik yang arah dan besarannya berubah secara periodik terhadap waktu. Berbeda dengan arus searah (DC), arus AC mengalami perubahan polaritas secara berulang.</p><p>Salah satu bentuk gelombang AC yang umum digunakan dalam sistem tenaga listrik adalah gelombang sinusoidal. Gelombang ini menggambarkan perubahan tegangan dan arus terhadap waktu.</p></div>
+    <div class="theory-card"><h3>02. Amplitudo dan Tegangan Maksimum</h3><p>Amplitudo merupakan nilai maksimum gelombang yang diukur dari titik referensi nol. Pada gelombang tegangan AC, amplitudo disebut tegangan puncak atau tegangan maksimum (Vm).</p><div class="formula">V<sub>m</sub> = √2 × V<sub>rms</sub></div></div>
+    <div class="theory-card"><h3>03. Periode dan Frekuensi</h3><p>Periode (T) adalah waktu yang dibutuhkan gelombang untuk menyelesaikan satu siklus. Frekuensi (f) merupakan jumlah siklus dalam satu detik.</p><div class="formula">f = 1 / T &nbsp;&nbsp; dan &nbsp;&nbsp; T = 1 / f</div><p>Satuan frekuensi adalah Hertz (Hz), sedangkan periode dinyatakan dalam sekon (s).</p></div>
+    <div class="theory-card"><h3>04. Nilai Efektif (RMS)</h3><p>Root Mean Square (RMS) adalah nilai efektif tegangan atau arus AC yang menghasilkan efek pemanasan setara dengan nilai DC pada resistor.</p><div class="formula">V<sub>rms</sub> = V<sub>m</sub> / √2</div><div class="formula">I<sub>rms</sub> = I<sub>m</sub> / √2</div></div>
+    <div class="theory-card"><h3>05. Persamaan Tegangan Sesaat</h3><p>Tegangan sesaat merupakan nilai tegangan pada waktu tertentu. Untuk gelombang sinusoidal dengan pergeseran fase, persamaannya adalah:</p><div class="formula">v(t) = V<sub>m</sub> sin(ωt + φ)</div><p>Kecepatan sudut ω = 2πf, sedangkan sudut fase φ dinyatakan dalam derajat atau radian sesuai kebutuhan perhitungan.</p></div>
+    <div class="theory-card"><h3>06. Komponen Rangkaian AC</h3><p>Resistor (R) menghambat arus dan tidak menyebabkan pergeseran fase pada komponen ideal. Induktor (L) memiliki reaktansi induktif X<sub>L</sub> = 2πfL. Kapasitor (C) memiliki reaktansi kapasitif X<sub>C</sub> = 1/(2πfC).</p><p>Pada rangkaian RLC seri, impedansi dihitung menggunakan Z = √[R² + (X<sub>L</sub> − X<sub>C</sub>)²].</p></div>
+    <div class="theory-card"><h3>07. Daya pada Rangkaian AC</h3><p>Daya aktif P = V<sub>rms</sub>I<sub>rms</sub> cos φ, daya reaktif Q = V<sub>rms</sub>I<sub>rms</sub> sin φ, dan daya semu S = V<sub>rms</sub>I<sub>rms</sub>. Faktor daya merupakan cosinus sudut fase antara tegangan dan arus.</p></div>
+  </section>
+
+  <section class="page" id="simulation">
+    <div class="sim-page-heading">
+      <div>
+        <div class="sim-kicker">VIRTUAL ELECTRICAL LAB</div>
+        <h2 class="section-title">Simulasi Gelombang AC</h2>
+        <p class="section-desc">Amati perubahan gelombang tegangan berdasarkan amplitudo, frekuensi, dan sudut fase.</p>
+      </div>
+      <span class="sim-status paused" id="simulationStatus"><span class="status-dot" style="background:#d49a56"></span>DIJEDA</span>
+    </div>
+
+    <div class="simulator-ui">
+      <div class="simulator-body">
+        <div class="sim-viewport">
+          <div class="sim-viewport-top">
+            <div class="sim-breadcrumb">AC LABORATORY <span>›</span> SIMULATOR <span>›</span> GELOMBANG AC</div>
+            <span class="plot-window-label">2 PERIODE · SINUSOIDAL</span>
+          </div>
+          <div class="sim-plot-wrap">
+            <canvas id="waveCanvas" class="wave-canvas" aria-label="Grafik gelombang tegangan AC yang bergerak"></canvas>
+            <div class="sim-data-float">
+              <div class="sim-data-title">VARIABEL GELOMBANG</div>
+              <div class="sim-data-grid">
+                <div><small>Vm</small><strong id="floatVm">311 V</strong></div>
+                <div><small>Vrms</small><strong id="floatVrms">219,91 V</strong></div>
+                <div><small>v(t) kursor</small><strong id="cursorVoltageDisplay">219,91 V</strong></div>
+                <div><small>t kursor</small><strong id="cursorTimeDisplay">10,00 ms</strong></div>
+              </div>
+              <div class="sim-data-footer"><span>Fase</span><strong id="floatPhase">0°</strong></div>
+            </div>
+          </div>
+          <div class="sim-plot-caption">
+            <span><i class="legend-dot" style="background:#368e96"></i> Gelombang AC</span>
+            <span><i class="legend-dot" style="background:#a28ac4"></i> Level RMS</span>
+            <span><i class="legend-dot" style="background:#399b69"></i> Puncak (+Vm)</span>
+            <span><i class="legend-dot" style="background:#d28b45"></i> Lembah (−Vm)</span>
+            <span><i class="legend-dot" style="background:#253b61"></i> Kursor ukur</span>
+          </div>
+          <div class="sim-cursor-control">
+            <label for="waveCursorSlider">Posisi kursor pengukuran</label>
+            <strong id="cursorPositionLabel">25%</strong>
+            <input type="range" id="waveCursorSlider" min="0" max="1000" value="250" step="1" aria-label="Geser kursor pengukuran">
+            <small>Jeda simulasi untuk menggeser kursor. Saat berjalan, kursor tetap pada posisi horizontalnya dan gelombang bergerak melewatinya.</small>
+          </div>
+        </div>
+
+        <aside class="sim-inspector" aria-label="Panel pengaturan simulasi">
+          <section class="inspector-card time-card">
+            <div class="inspector-heading"><h3>Waktu</h3><span class="inspector-icon">◷</span></div>
+            <div class="time-readout"><span>Waktu simulasi</span><strong id="timeDisplay">0,000 s</strong></div>
+            <div class="range-heading"><label for="speedSlider">Kecepatan simulasi</label><strong id="speedValue">1,00×</strong></div>
+            <input type="range" id="speedSlider" min="0.25" max="2" value="1" step="0.25" aria-label="Atur kecepatan simulasi">
+            <div class="range-scale"><span>0,25×</span><span>1×</span><span>2×</span></div>
+            <p class="inspector-hint">Pada pengaturan 1×, gelombang 50 Hz bergerak sekitar satu siklus setiap 2 detik.</p>
+          </section>
+
+          <details class="inspector-card" open>
+            <summary><span>Parameter</span><span class="summary-chevron">⌄</span></summary>
+            <div class="parameter-fields">
+              <div class="parameter-field">
+                <label for="voltage">Tegangan maksimum (Vm)</label>
+                <div class="input-with-unit"><input type="text" id="voltage" value="311" inputmode="decimal" autocomplete="off" spellcheck="false"><span>V</span></div>
+                <small class="input-hint" id="voltageError">Rentang: lebih dari 0 sampai 100.000 V.</small>
+              </div>
+              <div class="parameter-field">
+                <label for="frequency">Frekuensi (f)</label>
+                <div class="input-with-unit"><input type="text" id="frequency" value="50" inputmode="decimal" autocomplete="off" spellcheck="false"><span>Hz</span></div>
+                <small class="input-hint" id="frequencyError">Rentang: lebih dari 0 sampai 1.000 Hz.</small>
+              </div>
+              <div class="parameter-field">
+                <label for="phase">Sudut fase (φ)</label>
+                <div class="input-with-unit"><input type="text" id="phase" value="0" inputmode="decimal" autocomplete="off" spellcheck="false"><span>°</span></div>
+                <small class="input-hint" id="phaseError">Rentang: −360° sampai +360°.</small>
+              </div>
+              <div class="error-box" id="inputErrorBox" role="alert" aria-live="polite"></div>
+            </div>
+          </details>
+
+          <details class="inspector-card" open>
+            <summary><span>Pengaturan Tampilan</span><span class="summary-chevron">⌄</span></summary>
+            <div class="settings-list">
+              <label class="setting-row"><span>Grid grafik</span><input type="checkbox" id="showGrid" checked><i></i></label>
+              <label class="setting-row"><span>Garis referensi RMS</span><input type="checkbox" id="showRms" checked><i></i></label>
+              <label class="setting-row"><span>Penanda puncak dan lembah</span><input type="checkbox" id="showExtrema" checked><i></i></label>
+              <label class="setting-row"><span>Kursor pengukuran</span><input type="checkbox" id="showCursor" checked><i></i></label>
+            </div>
+          </details>
+
+          <section class="inspector-card result-card">
+            <div class="inspector-heading"><h3>Hasil Perhitungan</h3><span class="inspector-tag">REAL-TIME</span></div>
+            <div class="result-list">
+              <div><span>Tegangan RMS</span><strong id="vrms">219,91 V</strong></div>
+              <div><span>Periode (T)</span><strong id="period">20,00 ms</strong></div>
+              <div><span>Kecepatan sudut (ω)</span><strong id="omega">314,16 rad/s</strong></div>
+              <div><span>Tegangan sesaat</span><strong id="instant">219,91 V</strong></div>
+              <div><span>Puncak / lembah</span><strong id="peakTroughDisplay">±311 V</strong></div>
+            </div>
+            <p class="analysis" id="analysisText">Model ideal gelombang sinusoidal.</p>
+            <div class="equation" id="equationLive">v(t) = 311 sin(314,16t + 0°) V</div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="sim-toolbar">
+        <div class="toolbar-actions">
+          <button class="toolbar-btn primary" id="startButton" type="button"><span>▶</span> Mulai</button>
+          <button class="toolbar-btn" id="pauseButton" type="button"><span>Ⅱ</span> Jeda</button>
+          <button class="toolbar-btn" id="resetButton" type="button"><span>↻</span> Setel ulang</button>
+        </div>
+        <div class="toolbar-note"><span class="toolbar-live-dot"></span> Model gelombang sinusoidal ideal</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="rlcCalculator">
+    <h2 class="section-title">Kalkulator Rangkaian RLC Seri</h2>
+    <p class="section-desc">Masukkan nilai resistor, induktor, kapasitor, tegangan sumber, dan frekuensi untuk menghitung karakteristik rangkaian RLC seri ideal.</p>
+    <div class="two-column rlc-calculator-layout">
+      <div class="panel">
+        <h3>Parameter Rangkaian</h3>
+        <p class="panel-desc">Satuan induktansi menggunakan mH dan kapasitansi menggunakan µF. Nilai akan dikonversi otomatis ke satuan SI.</p>
+        <div class="rlc-field-grid">
+          <div class="rlc-field"><label for="calcR">Resistansi (R)</label><div class="rlc-input-unit"><input id="calcR" type="text" value="100" inputmode="decimal"><span>Ω</span></div></div>
+          <div class="rlc-field"><label for="calcL">Induktansi (L)</label><div class="rlc-input-unit"><input id="calcL" type="text" value="500" inputmode="decimal"><span>mH</span></div></div>
+          <div class="rlc-field"><label for="calcC">Kapasitansi (C)</label><div class="rlc-input-unit"><input id="calcC" type="text" value="14.07" inputmode="decimal"><span>µF</span></div></div>
+          <div class="rlc-field"><label for="calcVrms">Tegangan sumber</label><div class="rlc-input-unit"><input id="calcVrms" type="text" value="220" inputmode="decimal"><span>Vrms</span></div></div>
+          <div class="rlc-field"><label for="calcFreq">Frekuensi (f)</label><div class="rlc-input-unit"><input id="calcFreq" type="text" value="60" inputmode="decimal"><span>Hz</span></div></div>
+        </div>
+        <div class="rlc-error" id="calcRlcError" role="alert" aria-live="polite"></div>
+        <div class="rlc-actions">
+          <button class="primary-btn" id="useRlcSimulation" type="button">BUKA SIMULASI RLC →</button>
+          <button class="rlc-secondary-btn" id="resetRlcCalculator" type="button">KEMBALIKAN CONTOH PPT</button>
+        </div>
+        <p class="rlc-note">Contoh awal mengikuti parameter rangkaian pada materi kelompok: R = 100 Ω, L = 500 mH, C = 14,07 µF, dan f = 60 Hz. Nilai ini mendekati kondisi resonansi.</p>
+      </div>
+
+      <div class="panel">
+        <div class="rlc-result-heading"><div><h3>Hasil Perhitungan</h3><p class="panel-desc">Diperbarui otomatis ketika parameter berubah.</p></div><span class="rlc-result-tag" id="rlcConditionTag">MENDEKATI RESONANSI</span></div>
+        <div class="rlc-results-grid">
+          <div class="result-box"><small>REAKTANSI INDUKTIF (XL)</small><h2 id="outXL">188,50 Ω</h2></div>
+          <div class="result-box"><small>REAKTANSI KAPASITIF (XC)</small><h2 id="outXC">188,50 Ω</h2></div>
+          <div class="result-box"><small>IMPEDANSI (Z)</small><h2 id="outZ">100,00 Ω</h2></div>
+          <div class="result-box"><small>ARUS EFEKTIF (IRMS)</small><h2 id="outI">2,20 A</h2></div>
+          <div class="result-box"><small>SUDUT FASE (θ)</small><h2 id="outPhase">0,00°</h2></div>
+          <div class="result-box"><small>FAKTOR DAYA (PF)</small><h2 id="outPF">1,000</h2></div>
+          <div class="result-box"><small>DAYA AKTIF (P)</small><h2 id="outP">484,00 W</h2></div>
+          <div class="result-box"><small>DAYA REAKTIF (Q)</small><h2 id="outQ">0,00 var</h2></div>
+          <div class="result-box"><small>DAYA SEMU (S)</small><h2 id="outS">484,00 VA</h2></div>
+          <div class="result-box"><small>FREKUENSI RESONANSI (f₀)</small><h2 id="outF0">60,02 Hz</h2></div>
+        </div>
+        <div class="rlc-component-voltage">
+          <h4>Tegangan pada masing-masing komponen (RMS)</h4>
+          <div><span>VR</span><strong id="outVR">220,00 V</strong></div>
+          <div><span>VL</span><strong id="outVL">414,69 V</strong></div>
+          <div><span>VC</span><strong id="outVC">414,69 V</strong></div>
+        </div>
+        <p class="rlc-analysis" id="rlcCalculatorAnalysis">Rangkaian mendekati resonansi sehingga reaktansi induktif dan kapasitif hampir saling meniadakan.</p>
+        <div class="rlc-equation" id="rlcEquation">Z = √[R² + (XL − XC)²]</div>
+      </div>
+    </div>
+    <div class="theory-card">
+      <h3>Persamaan yang Digunakan</h3>
+      <p>Reaktansi induktif XL = 2πfL dan reaktansi kapasitif XC = 1/(2πfC). Pada rangkaian RLC seri, impedansi total dihitung dari Z = √[R² + (XL − XC)²]. Arus efektif diperoleh dari I = Vrms/Z.</p>
+      <p>Sudut fase θ = tan⁻¹[(XL − XC)/R]. Jika XL lebih besar dari XC, rangkaian bersifat induktif dan arus tertinggal. Jika XC lebih besar dari XL, rangkaian bersifat kapasitif dan arus mendahului. Ketika XL = XC, rangkaian berada pada kondisi resonansi seri.</p>
+    </div>
+  </section>
+
+  <section class="page" id="rlcSimulation">
+    <div class="sim-page-heading">
+      <div>
+        <div class="sim-kicker">VIRTUAL ELECTRICAL LAB</div>
+        <h2 class="section-title">Simulasi Rangkaian RLC Seri</h2>
+        <p class="section-desc">Amati hubungan tegangan sumber dan arus rangkaian berdasarkan R, L, C, serta frekuensi yang dimasukkan.</p>
+      </div>
+      <span class="sim-status paused" id="rlcSimStatus"><span class="status-dot" style="background:#d49a56"></span>DIJEDA</span>
+    </div>
+
+    <div class="rlc-simulator-ui">
+      <div class="rlc-simulator-body">
+        <div class="rlc-sim-viewport">
+          <div class="sim-viewport-top">
+            <div class="sim-breadcrumb">AC LABORATORY <span>›</span> SIMULATOR <span>›</span> RLC SERI</div>
+            <span class="plot-window-label">TEGANGAN & ARUS · 2 PERIODE</span>
+          </div>
+          <div class="rlc-circuit-card">
+            <div class="rlc-circuit-title">DIAGRAM RANGKAIAN RLC SERI</div>
+            <svg viewBox="0 0 760 112" role="img" aria-label="Diagram sumber AC yang terhubung seri dengan resistor, induktor, dan kapasitor" preserveAspectRatio="xMidYMid meet">
+              <g fill="none" stroke="#586979" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M72 27 V43 M72 83 V96 H688 V27 H650"/>
+                <path d="M72 27 H155 L170 27 L181 15 L197 39 L213 15 L229 39 L245 15 L261 27 H318"/>
+                <path d="M318 27 C318 7 350 7 350 27 C350 7 382 7 382 27 C382 7 414 7 414 27 C414 7 446 7 446 27 H495"/>
+                <path d="M495 27 H548 M548 10 V44 M570 10 V44 M570 27 H688"/>
+                <circle cx="72" cy="63" r="20" fill="#fff"/>
+                <path d="M58 63 C63 51 67 75 72 63 C77 51 81 75 86 63" stroke="#2e8790"/>
+                <path d="M302 18 L312 27 L302 36" stroke="#2e8790"/>
+              </g>
+              <g fill="#506173" font-family="Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+                <text x="220" y="58">R</text><text x="382" y="58">L</text><text x="559" y="58">C</text><text x="72" y="108">Sumber AC</text>
+              </g>
+              <g fill="#2e8790" font-family="Arial,sans-serif" font-size="10" font-weight="700">
+                <text x="180" y="10">R</text><text x="372" y="10">L</text><text x="545" y="10">C</text><text x="306" y="103">i(t)</text>
+              </g>
+            </svg>
+          </div>
+          <div class="rlc-wave-wrap">
+            <canvas id="rlcCanvas" aria-label="Grafik tegangan sumber dan arus rangkaian RLC seri"></canvas>
+            <div class="rlc-float-data">
+              <div class="sim-data-title">PEMBACAAN SESAAAT</div>
+              <div class="sim-data-grid">
+                <div><small>Waktu</small><strong id="rlcSampleTime">0,00 ms</strong></div>
+                <div><small>v sumber</small><strong id="rlcSampleV">0,00 V</strong></div>
+                <div><small>i rangkaian</small><strong id="rlcSampleI">0,00 A</strong></div>
+                <div><small>Beda fase</small><strong id="rlcSamplePhase">0,00°</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="sim-plot-caption">
+            <span><i class="legend-dot" style="background:#368e96"></i> Tegangan sumber v(t)</span>
+            <span><i class="legend-dot" style="background:#d28b45"></i> Arus i(t) · dinormalisasi</span>
+            <span><i class="legend-dot" style="background:#253b61"></i> Kursor pengukuran</span>
+          </div>
+          <div class="rlc-cursor-control">
+            <label for="rlcCursorSlider">Posisi kursor pengukuran pada gelombang</label>
+            <strong id="rlcCursorPositionLabel">50%</strong>
+            <input type="range" id="rlcCursorSlider" min="0" max="1000" value="500" step="1" aria-label="Geser kursor pengukuran gelombang RLC">
+            <small>Saat simulasi dijeda, geser slider atau tarik garis kursor langsung pada grafik. Dua bulatan akan mengikuti kurva tegangan dan arus untuk membaca puncak maupun lembahnya.</small>
+          </div>
+          <div class="rlc-wave-note">Catatan: amplitudo arus dinormalisasi pada grafik agar pergeseran fase dapat dibandingkan dengan tegangan. Nilai aktual v(t) dalam volt dan i(t) dalam ampere dibaca pada kursor.</div>
+        </div>
+
+        <aside class="rlc-sim-inspector" aria-label="Panel parameter simulasi RLC">
+          <section class="rlc-inspector-card">
+            <div class="inspector-heading"><h3>Waktu dan Animasi</h3><span class="inspector-icon">◷</span></div>
+            <div class="time-readout"><span>Waktu simulasi</span><strong id="rlcTimeDisplay">0,000 s</strong></div>
+            <div class="range-heading"><label for="rlcSpeed">Kecepatan simulasi</label><strong id="rlcSpeedValue">1,00×</strong></div>
+            <input type="range" id="rlcSpeed" min="0.25" max="2" value="1" step="0.25">
+            <div class="range-scale"><span>0,25×</span><span>1×</span><span>2×</span></div>
+            <p class="inspector-hint">Pengaturan 1× menampilkan sekitar satu siklus dalam 2 detik agar pergeseran fase mudah diamati.</p>
+          </section>
+          <details class="rlc-inspector-card" open>
+            <summary><span>Parameter Rangkaian</span><span class="summary-chevron">⌄</span></summary>
+            <div class="rlc-sim-fields">
+              <div class="rlc-sim-field"><label for="simR">Resistansi (R)</label><div class="rlc-input-unit"><input id="simR" type="text" value="100" inputmode="decimal"><span>Ω</span></div></div>
+              <div class="rlc-sim-field"><label for="simL">Induktansi (L)</label><div class="rlc-input-unit"><input id="simL" type="text" value="500" inputmode="decimal"><span>mH</span></div></div>
+              <div class="rlc-sim-field"><label for="simC">Kapasitansi (C)</label><div class="rlc-input-unit"><input id="simC" type="text" value="14.07" inputmode="decimal"><span>µF</span></div></div>
+              <div class="rlc-sim-field"><label for="simVrms">Tegangan sumber</label><div class="rlc-input-unit"><input id="simVrms" type="text" value="220" inputmode="decimal"><span>Vrms</span></div></div>
+              <div class="rlc-sim-field"><label for="simFreq">Frekuensi (f)</label><div class="rlc-input-unit"><input id="simFreq" type="text" value="60" inputmode="decimal"><span>Hz</span></div></div>
+              <div class="rlc-error" id="simRlcError" role="alert" aria-live="polite"></div>
+            </div>
+          </details>
+          <section class="rlc-inspector-card">
+            <div class="inspector-heading"><h3>Karakteristik Rangkaian</h3><span class="rlc-result-tag" id="simRlcCondition">MENDEKATI RESONANSI</span></div>
+            <div class="rlc-sim-results">
+              <div><span>XL</span><strong id="simXL">188,50 Ω</strong></div>
+              <div><span>XC</span><strong id="simXC">188,50 Ω</strong></div>
+              <div><span>Z</span><strong id="simZ">100,00 Ω</strong></div>
+              <div><span>Irms</span><strong id="simI">2,20 A</strong></div>
+              <div><span>Sudut fase</span><strong id="simPhase">0,00°</strong></div>
+              <div><span>Faktor daya</span><strong id="simPF">1,000</strong></div>
+            </div>
+            <p class="rlc-sim-analysis" id="simRlcAnalysis">Reaktansi induktif dan kapasitif hampir sama.</p>
+          </section>
+        </aside>
+      </div>
+      <div class="rlc-sim-toolbar">
+        <div class="toolbar-actions">
+          <button class="toolbar-btn primary" id="rlcStart" type="button"><span>▶</span> Mulai</button>
+          <button class="toolbar-btn" id="rlcPause" type="button"><span>Ⅱ</span> Jeda</button>
+          <button class="toolbar-btn" id="rlcReset" type="button"><span>↻</span> Setel ulang</button>
+        </div>
+        <div class="toolbar-note"><span class="toolbar-live-dot"></span> Model RLC seri ideal</div>
+      </div>
+    </div>
+    <div class="theory-card rlc-simulation-explain">
+      <h3>Memahami Gelombang RLC Seri</h3>
+      <p>Tegangan sumber dijadikan referensi fase 0°. Arus rangkaian memiliki fase −θ, dengan θ = tan⁻¹[(XL − XC)/R]. Pada kondisi induktif (XL lebih besar dari XC), arus tertinggal terhadap tegangan. Pada kondisi kapasitif (XC lebih besar dari XL), arus mendahului tegangan. Saat XL = XC, keduanya sefase.</p>
+      <p>Simulasi ini menggunakan model keadaan tunak sinusoidal dan komponen ideal. Grafik membandingkan bentuk dan fase gelombang, bukan skala amplitudo volt terhadap ampere secara langsung.</p>
+    </div>
+  </section>
+
+  <section class="page" id="guide">
+    <h2 class="section-title">Panduan Penggunaan</h2>
+    <p class="section-desc">Petunjuk singkat untuk menggunakan AC Laboratory.</p>
+    <div class="theory-card"><h3>01. Navigasi Website</h3><ol class="guide-list"><li>Dashboard merupakan halaman utama aplikasi.</li><li>Materi Teori berisi penjelasan konsep dasar arus bolak-balik.</li><li>Simulasi AC digunakan untuk mengubah parameter dan mengamati gelombang.</li><li>Tentang berisi identitas pembuat aplikasi.</li></ol></div>
+    <div class="theory-card"><h3>02. Cara Menggunakan Simulasi</h3><ol class="guide-list"><li>Buka menu Simulasi AC.</li><li>Masukkan Vm, frekuensi, dan sudut fase.</li><li>Tekan Mulai untuk menjalankan pergerakan gelombang. Gerak visual diperlambat agar mudah diamati.</li><li>Tekan Jeda untuk menghentikan animasi dan mengaktifkan kursor pengukuran.</li><li>Geser slider atau tarik penanda pada grafik untuk membaca tegangan sesaat.</li><li>Garis ungu menunjukkan ±Vrms, tanda hijau menunjukkan +Vm, dan tanda oranye menunjukkan −Vm.</li><li>Tekan Reset untuk mengembalikan parameter dan waktu simulasi ke kondisi awal.</li></ol></div>
+    <div class="theory-card"><h3>03. Catatan Pembelajaran</h3><p>Simulasi merupakan media pembelajaran virtual dan tidak menggantikan pengukuran langsung menggunakan alat ukur listrik. Hasil perhitungan menggunakan model matematika gelombang sinusoidal ideal.</p></div>
+  </section>
+
+  <section class="page" id="about">
+    <h2 class="section-title">Tentang Aplikasi</h2>
+    <p class="section-desc">Informasi pengembangan AC Laboratory.</p>
+    <div class="panel" style="padding:25px">
+      <div class="brand-mark" style="margin-bottom:17px" aria-label="Logo petir"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M14.2.8 3.8 15h6.8L9.4 27.2 20.5 11.5h-7L14.2.8Z"/></svg></div>
+      <h2 style="font-size:22px;margin-bottom:6px">AC LABORATORY</h2>
+      <p class="panel-desc" style="margin-bottom:20px">Interactive Alternating Current Simulator</p>
+      <div class="about-grid">
+        <div class="theory-card"><h3>Identitas Editor</h3><p><strong>Nama:</strong> M. Dhafin Taufiqurrahman &nbsp;|&nbsp; <strong>NIM:</strong> 2501010056</p><p><strong>Program Studi:</strong> Teknik Elektro</p><p><strong>Universitas:</strong> Universitas Maritim Raja Ali Haji</p><p><strong>Mata Kuliah:</strong> Rangkaian Listrik 2</p></div>
+        <div class="theory-card"><h3>Tujuan Pengembangan</h3><p>Aplikasi ini dikembangkan sebagai media pembelajaran interaktif untuk memahami karakteristik arus bolak-balik, menganalisis perubahan parameter listrik, serta memvisualisasikan fenomena gelombang AC secara digital.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><strong>AC LABORATORY</strong><br>Interactive Alternating Current Simulator<br>Editor: M. Dhafin Taufiqurrahman · NIM: 2501010056<br>Mata Kuliah: Rangkaian Listrik 2<br>Teknik Elektro · Universitas Maritim Raja Ali Haji<br>© 2026</footer>
+</main>
+</div>
+
+<script>
+/* =====================================================
+   1. NAVIGASI HALAMAN
+===================================================== */
+const navItems = document.querySelectorAll('.nav-item');
+const pages = document.querySelectorAll('.page');
+const pageNames = {
+  dashboard:'DASHBOARD', theory:'MATERI TEORI',
+  simulation:'SIMULASI AC', rlcCalculator:'KALKULATOR RLC',
+  rlcSimulation:'SIMULASI RLC', guide:'PANDUAN', about:'TENTANG'
+};
+
+function showPage(pageId) {
+  const target = document.getElementById(pageId);
+  if (!target) return;
+  pages.forEach(page => page.classList.remove('active'));
+  navItems.forEach(item => item.classList.remove('active'));
+  target.classList.add('active');
+  const selected = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+  if (selected) selected.classList.add('active');
+  document.getElementById('breadcrumb').textContent = 'AC LABORATORY / ' + (pageNames[pageId] || '');
+  if (pageId === 'simulation') {
+    resizeCanvas();
+    updateReadouts();
+    drawWaveform();
+  }
+  if (pageId === 'rlcSimulation') {
+    requestAnimationFrame(() => {
+      resizeRlcCanvas();
+      updateRlcSimulationView();
+      drawRlcWaveform();
+    });
+  }
+  if (pageId === 'rlcCalculator') updateRlcCalculatorView();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navItems.forEach(item => item.addEventListener('click', () => showPage(item.dataset.page)));
+
+/* =====================================================
+   2. ELEMEN DAN STATE SIMULASI
+===================================================== */
+const voltageInput = document.getElementById('voltage');
+const frequencyInput = document.getElementById('frequency');
+const phaseInput = document.getElementById('phase');
+const inputErrorBox = document.getElementById('inputErrorBox');
+const startButton = document.getElementById('startButton');
+const pauseButton = document.getElementById('pauseButton');
+const resetButton = document.getElementById('resetButton');
+const canvas = document.getElementById('waveCanvas');
+const ctx = canvas.getContext('2d');
+const waveCursorSlider = document.getElementById('waveCursorSlider');
+const speedSlider = document.getElementById('speedSlider');
+const speedValue = document.getElementById('speedValue');
+const showGridInput = document.getElementById('showGrid');
+const showRmsInput = document.getElementById('showRms');
+const showExtremaInput = document.getElementById('showExtrema');
+const showCursorInput = document.getElementById('showCursor');
+
+const DEFAULTS = {voltage:'311',frequency:'50',phase:'0'};
+const LIMITS = {
+  voltage:{min:0,max:100000,label:'Tegangan maksimum (Vm)'},
+  frequency:{min:0,max:1000,label:'Frekuensi'},
+  phase:{min:-360,max:360,label:'Sudut fase'}
+};
+
+// Pada 50 Hz dan kecepatan 1×, fase visual berjalan sekitar 0,5 siklus/detik.
+const VISUAL_TIME_SCALE = 0.01;
+const MAX_VISUAL_CYCLES_PER_SECOND = 1;
+const state = {
+  Vm:311,
+  frequency:50,
+  phaseDeg:0,
+  phaseRad:0,
+  viewStart:0,
+  cursorPosition:0.25,
+  speed:1,
+  running:false,
+  valid:true,
+  draggingCursor:false,
+  lastFrame:null,
+  animationId:null,
+  showGrid:true,
+  showRms:true,
+  showExtrema:true,
+  showCursor:true
+};
+const fields = [
+  {key:'voltage',element:voltageInput,errorId:'voltageError'},
+  {key:'frequency',element:frequencyInput,errorId:'frequencyError'},
+  {key:'phase',element:phaseInput,errorId:'phaseError'}
+];
+
+/* =====================================================
+   3. FORMAT DAN VALIDASI INPUT
+===================================================== */
+function formatNumber(value,digits=2) {
+  if (!Number.isFinite(value)) return '—';
+  return value.toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
+function parseField(field) {
+  const raw = field.element.value.trim();
+  const rule = LIMITS[field.key];
+  if (raw === '') return {valid:false,message:`${rule.label} belum diisi.`};
+  const numberPattern = /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/;
+  if (!numberPattern.test(raw)) return {valid:false,message:`${rule.label} harus berupa angka yang valid.`};
+  const value = Number(raw.replace(',','.'));
+  if (!Number.isFinite(value)) return {valid:false,message:`${rule.label} tidak dapat dihitung.`};
+  if (field.key === 'voltage' && value <= 0) return {valid:false,message:'Tegangan maksimum harus lebih besar dari 0 V.'};
+  if (field.key === 'frequency' && value <= 0) return {valid:false,message:'Frekuensi harus lebih besar dari 0 Hz.'};
+  if (value < rule.min || value > rule.max) {
+    const unit = field.key === 'voltage' ? ' V' : field.key === 'frequency' ? ' Hz' : '°';
+    return {valid:false,message:`${rule.label} harus berada pada rentang ${rule.min} sampai ${rule.max}${unit}.`};
+  }
+  return {valid:true,value};
+}
+function collectParameters() {
+  const values = {};
+  const errors = [];
+  fields.forEach(field => {
+    const result = parseField(field);
+    const hint = document.getElementById(field.errorId);
+    field.element.classList.toggle('invalid',!result.valid);
+    field.element.setAttribute('aria-invalid',String(!result.valid));
+    hint.classList.toggle('error',!result.valid);
+    if (!result.valid) {
+      hint.textContent = result.message;
+      errors.push(result.message);
+    } else {
+      hint.textContent = 'Input valid.';
+      values[field.key] = result.value;
+    }
+  });
+  return {valid:errors.length===0,values,errors};
+}
+function applyParameters() {
+  const validation = collectParameters();
+  state.valid = validation.valid;
+  if (!validation.valid) {
+    stopAnimation();
+    inputErrorBox.innerHTML = '<strong>Periksa input berikut:</strong><br>' + validation.errors.map(message => '• ' + message).join('<br>');
+    inputErrorBox.classList.add('visible');
+    setStatus('INPUT TIDAK VALID','error');
+    renderInvalidResults();
+    updateControlButtons();
+    drawWaveform();
+    return false;
+  }
+  inputErrorBox.textContent = '';
+  inputErrorBox.classList.remove('visible');
+  state.Vm = validation.values.voltage;
+  state.frequency = validation.values.frequency;
+  state.phaseDeg = validation.values.phase;
+  state.phaseRad = state.phaseDeg * Math.PI / 180;
+  updateReadouts();
+  updateControlButtons();
+  setStatus(state.running ? 'BERJALAN · KURSOR TERKUNCI' : 'DIJEDA · KURSOR AKTIF',state.running ? 'running' : 'paused');
+  drawWaveform();
+  return true;
+}
+
+/* =====================================================
+   4. PERSAMAAN DAN HASIL PENGUKURAN
+===================================================== */
+function getPeriod() {return 1/state.frequency;}
+function getVisibleDuration() {return 2*getPeriod();}
+function voltageAt(timeSeconds) {
+  const omega = 2*Math.PI*state.frequency;
+  return state.Vm*Math.sin(omega*timeSeconds+state.phaseRad);
+}
+function getCursorTime() {return state.viewStart+state.cursorPosition*getVisibleDuration();}
+function updateReadouts() {
+  if (!state.valid) return;
+  const omega = 2*Math.PI*state.frequency;
+  const period = getPeriod();
+  const Vrms = state.Vm/Math.sqrt(2);
+  const cursorTime = getCursorTime();
+  const instantaneous = voltageAt(cursorTime);
+  document.getElementById('vrms').textContent = formatNumber(Vrms)+' V';
+  document.getElementById('period').textContent = formatNumber(period*1000)+' ms';
+  document.getElementById('omega').textContent = formatNumber(omega)+' rad/s';
+  document.getElementById('instant').textContent = formatNumber(instantaneous)+' V';
+  document.getElementById('timeDisplay').textContent = formatNumber(state.viewStart,3)+' s';
+  document.getElementById('cursorTimeDisplay').textContent = formatNumber(cursorTime*1000)+' ms';
+  document.getElementById('cursorVoltageDisplay').textContent = formatNumber(instantaneous)+' V';
+  document.getElementById('cursorPositionLabel').textContent = Math.round(state.cursorPosition*100)+'%';
+  document.getElementById('floatVm').textContent = formatNumber(state.Vm)+' V';
+  document.getElementById('floatVrms').textContent = formatNumber(Vrms)+' V';
+  document.getElementById('floatPhase').textContent = formatNumber(state.phaseDeg)+'°';
+  document.getElementById('peakTroughDisplay').textContent = '± '+formatNumber(state.Vm)+' V';
+  const sign = state.phaseDeg < 0 ? '−' : '+';
+  const phaseText = `${sign} ${formatNumber(Math.abs(state.phaseDeg))}°`;
+  document.getElementById('equationLive').textContent = `v(t) = ${formatNumber(state.Vm)} sin(${formatNumber(omega)}t ${phaseText}) V`;
+  document.getElementById('analysisText').textContent =
+    `Vm = ${formatNumber(state.Vm)} V, Vrms = ${formatNumber(Vrms)} V, f = ${formatNumber(state.frequency)} Hz, T = ${formatNumber(period*1000)} ms, dan ω = ${formatNumber(omega)} rad/s. Pada posisi kursor t = ${formatNumber(cursorTime,4)} s, tegangan sesaat v(t) = ${formatNumber(instantaneous)} V.`;
+}
+function renderInvalidResults() {
+  ['vrms','period','omega','instant','timeDisplay','cursorTimeDisplay','cursorVoltageDisplay','floatVm','floatVrms','floatPhase','peakTroughDisplay','equationLive']
+    .forEach(id => {const element=document.getElementById(id);if(element)element.textContent='—';});
+  document.getElementById('analysisText').textContent = 'Hasil belum dapat dihitung. Perbaiki parameter yang ditandai.';
+}
+
+/* =====================================================
+   5. STATUS, KECEPATAN, DAN TOMBOL
+===================================================== */
+function setStatus(label,mode) {
+  const element = document.getElementById('simulationStatus');
+  const dotColor = mode==='running' ? '#69a77c' : mode==='error' ? '#c95d6b' : '#d49a56';
+  element.className = 'sim-status '+mode;
+  element.innerHTML = `<span class="status-dot" style="background:${dotColor}"></span>${label}`;
+}
+function updateControlButtons() {
+  startButton.disabled = !state.valid || state.running;
+  pauseButton.disabled = !state.valid || !state.running;
+  waveCursorSlider.disabled = !state.valid || state.running;
+  waveCursorSlider.value = String(Math.round(state.cursorPosition*1000));
+  canvas.style.cursor = state.running ? 'default' : 'crosshair';
+}
+function updateSpeed() {
+  state.speed = Number(speedSlider.value);
+  speedValue.textContent = formatNumber(state.speed,2)+'×';
+}
+speedSlider.addEventListener('input',updateSpeed);
+function animationFrame(timestamp) {
+  if (!state.running || !state.valid) return;
+  if (state.lastFrame===null) state.lastFrame=timestamp;
+  const deltaSeconds = Math.min((timestamp-state.lastFrame)/1000,0.05);
+  state.lastFrame=timestamp;
+  const visualCyclesPerSecond = Math.min(state.frequency*VISUAL_TIME_SCALE,MAX_VISUAL_CYCLES_PER_SECOND);
+  // Waktu visual diperlambat. Kurva, puncak, dan lembah dihitung ulang di setiap frame.
+  state.viewStart += deltaSeconds*getPeriod()*visualCyclesPerSecond*state.speed;
+  updateReadouts();
+  drawWaveform();
+  state.animationId=requestAnimationFrame(animationFrame);
+}
+function startAnimation() {
+  if (!applyParameters() || state.running) return;
+  state.running=true;
+  state.draggingCursor=false;
+  state.lastFrame=null;
+  setStatus('BERJALAN · KURSOR TERKUNCI','running');
+  updateControlButtons();
+  state.animationId=requestAnimationFrame(animationFrame);
+}
+function stopAnimation() {
+  state.running=false;
+  state.lastFrame=null;
+  state.draggingCursor=false;
+  if (state.animationId!==null) {
+    cancelAnimationFrame(state.animationId);
+    state.animationId=null;
+  }
+}
+function pauseAnimation() {
+  if (!state.valid) return;
+  stopAnimation();
+  setStatus('DIJEDA · KURSOR AKTIF','paused');
+  updateControlButtons();
+  updateReadouts();
+  drawWaveform();
+}
+function resetSimulation() {
+  stopAnimation();
+  voltageInput.value=DEFAULTS.voltage;
+  frequencyInput.value=DEFAULTS.frequency;
+  phaseInput.value=DEFAULTS.phase;
+  speedSlider.value='1';
+  updateSpeed();
+  state.viewStart=0;
+  state.cursorPosition=0.25;
+  applyParameters();
+  setStatus('DIJEDA · SIAP DIMULAI','paused');
+  updateControlButtons();
+  updateReadouts();
+  drawWaveform();
+}
+startButton.addEventListener('click',startAnimation);
+pauseButton.addEventListener('click',pauseAnimation);
+resetButton.addEventListener('click',resetSimulation);
+fields.forEach(field => {
+  field.element.addEventListener('input',applyParameters);
+  field.element.addEventListener('change',applyParameters);
+});
+
+/* =====================================================
+   6. PENGATURAN TAMPILAN
+===================================================== */
+function syncDisplaySettings() {
+  state.showGrid=showGridInput.checked;
+  state.showRms=showRmsInput.checked;
+  state.showExtrema=showExtremaInput.checked;
+  state.showCursor=showCursorInput.checked;
+  drawWaveform();
+}
+[showGridInput,showRmsInput,showExtremaInput,showCursorInput].forEach(input => input.addEventListener('change',syncDisplaySettings));
+
+/* =====================================================
+   7. GEOMETRI KANVAS DAN PENANDA EKSTREMA
+===================================================== */
+function resizeCanvas() {
+  const rect=canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(rect.width*dpr);
+  canvas.height=Math.round(rect.height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  drawWaveform();
+}
+function getGeometry() {
+  const width=canvas.clientWidth;
+  const height=canvas.clientHeight;
+  const left=58;
+  const right=width-20;
+  const top=26;
+  const bottom=height-44;
+  return {width,height,left,right,top,bottom,plotWidth:right-left,plotHeight:bottom-top,centerY:top+(bottom-top)/2};
+}
+function getExtremaTimes(startTime,endTime,omega,phaseRad,targetAngle) {
+  const period=2*Math.PI/omega;
+  const baseTime=(targetAngle-phaseRad)/omega;
+  const firstK=Math.ceil((startTime-baseTime)/period);
+  const lastK=Math.floor((endTime-baseTime)/period);
+  const times=[];
+  for (let k=firstK;k<=lastK;k++) {
+    const time=baseTime+k*period;
+    if (time>=startTime-1e-10 && time<=endTime+1e-10) times.push(time);
+  }
+  return times;
+}
+function drawExtremumMarker(x,y,zeroY,label,color,side) {
+  // Penanda lingkaran dihitung dari waktu ekstremum saat ini,
+  // sehingga selalu menempel pada puncak/lembah yang bergerak.
+  ctx.save();
+  ctx.strokeStyle=color+'88';
+  ctx.lineWidth=1;
+  ctx.setLineDash([3,4]);
+  ctx.beginPath();
+  ctx.moveTo(x,zeroY);
+  ctx.lineTo(x,y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.shadowColor=color;
+  ctx.shadowBlur=9;
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(x,y,7,0,Math.PI*2);
+  ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.lineWidth=2;
+  ctx.strokeStyle='#ffffff';
+  ctx.beginPath();
+  ctx.arc(x,y,7,0,Math.PI*2);
+  ctx.stroke();
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(x,y,2.2,0,Math.PI*2);
+  ctx.fill();
+  ctx.font='bold 9px Arial';
+  ctx.textAlign='center';
+  ctx.fillStyle=side==='top'?'#28734d':'#a8692d';
+  ctx.fillText(label,x,side==='top'?y-13:y+19);
+  ctx.restore();
+}
+function drawBracket(x1,x2,y,label,color) {
+  if (x2<=x1) return;
+  ctx.save();
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(x1,y);ctx.lineTo(x2,y);
+  ctx.moveTo(x1,y-4);ctx.lineTo(x1,y+4);
+  ctx.moveTo(x2,y-4);ctx.lineTo(x2,y+4);
+  ctx.stroke();
+  ctx.font='9px Arial';
+  ctx.textAlign='center';
+  ctx.fillText(label,(x1+x2)/2,y+12);
+  ctx.restore();
+}
+
+/* =====================================================
+   8. MENGGAMBAR GELombang AC
+===================================================== */
+function drawWaveform() {
+  const g=getGeometry();
+  const {width,height,left,right,top,bottom,plotWidth,plotHeight,centerY}=g;
+  if (!width || !height || plotWidth<=0 || plotHeight<=0) return;
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle='#fbf7ee';
+  ctx.fillRect(0,0,width,height);
+  if (!state.valid) {
+    ctx.fillStyle='#bd5865';ctx.font='600 12px Arial';ctx.textAlign='center';
+    ctx.fillText('PARAMETER TIDAK VALID',left+plotWidth/2,centerY-4);
+    ctx.font='10px Arial';ctx.fillText('Periksa kembali nilai input',left+plotWidth/2,centerY+15);
+    ctx.textAlign='left';return;
+  }
+  const omega=2*Math.PI*state.frequency;
+  const period=getPeriod();
+  const visibleDuration=getVisibleDuration();
+  const viewStart=state.viewStart;
+  const viewEnd=viewStart+visibleDuration;
+  const amplitude=plotHeight*0.39;
+  const yFromVoltage=value=>centerY-(value/state.Vm)*amplitude;
+  const xFromTime=time=>left+((time-viewStart)/visibleDuration)*plotWidth;
+
+  // Grid dan label sumbu mengikuti besaran Vm yang dimasukkan.
+  if (state.showGrid) {
+    ctx.save();ctx.strokeStyle='#e8e2d7';ctx.lineWidth=.7;
+    for(let i=0;i<=4;i++){
+      const x=left+plotWidth*i/4;
+      ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();
+      const y=top+plotHeight*i/4;
+      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // Sumbu tegangan dan waktu.
+  ctx.save();ctx.strokeStyle='#59636b';ctx.fillStyle='#67727b';ctx.lineWidth=1.1;
+  // Sumbu vertikal untuk tegangan dan sumbu horizontal tepat pada v = 0.
+  ctx.beginPath();ctx.moveTo(left,top-7);ctx.lineTo(left,bottom+4);ctx.moveTo(left,centerY);ctx.lineTo(right+5,centerY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(left-4,top);ctx.lineTo(left,top-7);ctx.lineTo(left+4,top);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(right-2,centerY-4);ctx.lineTo(right+5,centerY);ctx.lineTo(right-2,centerY+4);ctx.stroke();
+  ctx.font='10px Arial';ctx.textAlign='right';
+  const yLabels=[state.Vm,state.Vm/Math.sqrt(2),0,-state.Vm/Math.sqrt(2),-state.Vm];
+  yLabels.forEach(value=>{
+    const y=yFromVoltage(value);
+    ctx.fillText(formatNumber(value,0),left-8,y+3);
+  });
+  ctx.textAlign='left';ctx.fillText('V',left-2,top-12);
+  ctx.textAlign='right';ctx.fillText('t',right+7,centerY+17);
+  ctx.restore();
+  // Garis referensi RMS.
+  if (state.showRms) {
+    const rms=state.Vm/Math.sqrt(2);
+    [rms,-rms].forEach((value,index)=>{
+      const y=yFromVoltage(value);
+      ctx.save();ctx.strokeStyle='#a28ac4';ctx.lineWidth=1.2;ctx.setLineDash([6,5]);
+      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#80699f';ctx.font='9px Arial';ctx.textAlign='left';
+      ctx.fillText(index===0?'+Vrms':'−Vrms',left+7,index===0?y-6:y+12);ctx.restore();
+    });
+  }
+  // Garis nol dibuat sedikit lebih tegas.
+  ctx.save();ctx.strokeStyle='#98a19d';ctx.lineWidth=1;ctx.setLineDash([3,4]);
+  ctx.beginPath();ctx.moveTo(left,centerY);ctx.lineTo(right,centerY);ctx.stroke();ctx.restore();
+
+  // Gelombang sinusoidal berdasarkan Vm, f, fase dan waktu simulasi.
+  ctx.save();ctx.beginPath();ctx.strokeStyle='#368e96';ctx.lineWidth=2.5;ctx.shadowColor='#368e9655';ctx.shadowBlur=3;
+  const samples=Math.max(400,Math.floor(plotWidth*2));
+  for(let i=0;i<=samples;i++){
+    const ratio=i/samples;
+    const time=viewStart+ratio*visibleDuration;
+    const voltage=state.Vm*Math.sin(omega*time+state.phaseRad);
+    const x=left+ratio*plotWidth;
+    const y=yFromVoltage(voltage);
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.stroke();ctx.restore();
+
+  // Penanda bukit dan lembah. Waktu ekstremum dihitung ulang setiap frame,
+  // lalu posisi bulatan dipetakan langsung ke koordinat kurva yang bergerak.
+  if(state.showExtrema){
+    const peaks=getExtremaTimes(viewStart,viewEnd,omega,state.phaseRad,Math.PI/2);
+    const troughs=getExtremaTimes(viewStart,viewEnd,omega,state.phaseRad,3*Math.PI/2);
+    peaks.forEach(time=>drawExtremumMarker(xFromTime(time),yFromVoltage(state.Vm),centerY,'+Vm','#399b69','top'));
+    troughs.forEach(time=>drawExtremumMarker(xFromTime(time),yFromVoltage(-state.Vm),centerY,'−Vm','#d28b45','bottom'));
+    if(peaks.length>=2)drawBracket(xFromTime(peaks[0]),xFromTime(peaks[1]),top+10,`T = ${formatNumber(period*1000)} ms`,'#399b69');
+    const nextTrough=troughs.find(time=>peaks.length&&time>peaks[0]+1e-10);
+    if(peaks.length&&nextTrough!==undefined)drawBracket(xFromTime(peaks[0]),xFromTime(nextTrough),bottom-10,`T/2 = ${formatNumber(period*500)} ms`,'#b67b40');
+  }
+
+  // Kursor ukur tetap pada koordinat horizontal pilihan; titiknya mengikuti nilai kurva.
+  if(state.showCursor){
+    const cursorTime=getCursorTime();
+    const cursorVoltage=voltageAt(cursorTime);
+    const cursorX=left+state.cursorPosition*plotWidth;
+    const cursorY=yFromVoltage(cursorVoltage);
+    ctx.save();ctx.strokeStyle='#304b6d99';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(cursorX,top);ctx.lineTo(cursorX,bottom);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='#304b6d55';ctx.beginPath();ctx.moveTo(left,cursorY);ctx.lineTo(cursorX,cursorY);ctx.stroke();
+    ctx.shadowColor='#304b6d55';ctx.shadowBlur=8;ctx.fillStyle='#253b61';
+    ctx.beginPath();ctx.arc(cursorX,cursorY,6.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cursorX,cursorY,6.5,0,Math.PI*2);ctx.stroke();ctx.restore();
+  }
+
+  // Label skala waktu.
+  ctx.save();ctx.fillStyle='#67727b';ctx.font='9px Arial';ctx.textAlign='center';
+  for(let i=0;i<=4;i++){
+    const time=viewStart+visibleDuration*i/4;
+    const x=left+plotWidth*i/4;
+    ctx.fillText(`${formatNumber(time*1000,1)} ms`,x,height-12);
+  }
+  ctx.restore();
+  const cursorVoltage=voltageAt(getCursorTime());
+  document.getElementById('cursorVoltageDisplay').textContent=formatNumber(cursorVoltage)+' V';
+  updateReadouts();
+}
+
+/* =====================================================
+   9. KURSOR: SLIDER DAN GESER LANGSUNG PADA GRAFIK
+===================================================== */
+function setCursorPosition(position) {
+  if(!state.valid||state.running)return;
+  state.cursorPosition=Math.max(0,Math.min(1,position));
+  waveCursorSlider.value=String(Math.round(state.cursorPosition*1000));
+  updateReadouts();drawWaveform();
+}
+waveCursorSlider.addEventListener('input',()=>{
+  if(!state.valid||state.running)return;
+  setCursorPosition(Number(waveCursorSlider.value)/1000);
+});
+function moveCursorFromPointer(event){
+  const rect=canvas.getBoundingClientRect();
+  const left=58,right=rect.width-20;
+  setCursorPosition((event.clientX-rect.left-left)/(right-left));
+}
+canvas.addEventListener('pointerdown',event=>{
+  if(!state.valid||state.running||!state.showCursor)return;
+  const rect=canvas.getBoundingClientRect();
+  const x=event.clientX-rect.left;
+  if(x<58||x>rect.width-20)return;
+  state.draggingCursor=true;
+  canvas.setPointerCapture(event.pointerId);
+  moveCursorFromPointer(event);
+});
+canvas.addEventListener('pointermove',event=>{if(state.draggingCursor)moveCursorFromPointer(event);});
+function stopDragging(){state.draggingCursor=false;}
+canvas.addEventListener('pointerup',stopDragging);
+canvas.addEventListener('pointercancel',stopDragging);
+canvas.addEventListener('lostpointercapture',stopDragging);
+
+/* =====================================================
+   10. INISIALISASI
+===================================================== */
+window.addEventListener('resize',resizeCanvas);
+updateSpeed();
+applyParameters();
+state.running=false;
+setStatus('DIJEDA · SIAP DIMULAI','paused');
+updateControlButtons();
+resizeCanvas();
+updateReadouts();
+drawWaveform();
+</script>
+
+<script>
+/* =====================================================
+   MODUL TAMBAHAN: KALKULATOR DAN SIMULASI RLC SERI
+   Model keadaan tunak sinusoidal dengan komponen ideal.
+===================================================== */
+const RLC_DEFAULTS = {R:100, LmH:500, CuF:14.07, Vrms:220, frequency:60};
+let rlcParameters = {...RLC_DEFAULTS};
+let rlcCalculated = null;
+const rlcCalcIds = {R:'calcR', LmH:'calcL', CuF:'calcC', Vrms:'calcVrms', frequency:'calcFreq'};
+const rlcSimIds  = {R:'simR',  LmH:'simL',  CuF:'simC',  Vrms:'simVrms', frequency:'simFreq'};
+const rlcSimState = {running:false, valid:true, time:0, speed:1, cursorPosition:0.5, draggingCursor:false, lastFrame:null, animationId:null};
+const rlcCursorSlider = document.getElementById('rlcCursorSlider');
+const rlcCanvas = document.getElementById('rlcCanvas');
+const rlcCtx = rlcCanvas.getContext('2d');
+
+function rlcFormat(value, digits=2) {
+  if (!Number.isFinite(value)) return '—';
+  return value.toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
+function rlcParse(value) {
+  const raw = String(value).trim();
+  if (!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/.test(raw)) return NaN;
+  return Number(raw.replace(',','.'));
+}
+function rlcReadInputs(ids) {
+  const values = {};
+  const errors = [];
+  const labels = {R:'Resistansi R',LmH:'Induktansi L',CuF:'Kapasitansi C',Vrms:'Tegangan sumber',frequency:'Frekuensi'};
+  const units = {R:' Ω',LmH:' mH',CuF:' µF',Vrms:' V',frequency:' Hz'};
+  for (const key of Object.keys(ids)) {
+    const input = document.getElementById(ids[key]);
+    const val = rlcParse(input.value);
+    const valid = Number.isFinite(val) && val > 0 && val <= ({R:1000000,LmH:1000000,CuF:1000000,Vrms:1000000,frequency:1000}[key]);
+    input.classList.toggle('invalid',!valid);
+    if (!valid) errors.push(`${labels[key]} harus lebih besar dari 0 dan tidak melebihi ${key==='frequency'?'1.000 Hz':'batas input yang diizinkan'}.`);
+    else values[key] = val;
+  }
+  return {valid:errors.length===0,values,errors};
+}
+function rlcSyncInputs(sourceIds, targetIds, values) {
+  for (const key of Object.keys(sourceIds)) {
+    const target = document.getElementById(targetIds[key]);
+    if (target) target.value = String(values[key]);
+  }
+}
+function calculateRLC(p) {
+  const L = p.LmH / 1000;
+  const C = p.CuF * 1e-6;
+  const omega = 2 * Math.PI * p.frequency;
+  const XL = omega * L;
+  const XC = 1 / (omega * C);
+  const netX = XL - XC;
+  const Z = Math.hypot(p.R,netX);
+  if (!Number.isFinite(Z) || Z <= 0) throw new Error('Impedansi tidak dapat dihitung untuk parameter tersebut.');
+  const Irms = p.Vrms / Z;
+  const Im = Math.SQRT2 * Irms;
+  const Vm = Math.SQRT2 * p.Vrms;
+  const theta = Math.atan2(netX,p.R);
+  const phaseDeg = theta * 180 / Math.PI;
+  const PF = Math.cos(theta);
+  const P = p.Vrms * Irms * PF;
+  const Q = Irms * Irms * netX;
+  const S = p.Vrms * Irms;
+  const VR = Irms * p.R;
+  const VL = Irms * XL;
+  const VC = Irms * XC;
+  const f0 = 1 / (2 * Math.PI * Math.sqrt(L*C));
+  const tolerance = Math.max(0.01,0.001 * Math.max(XL,XC));
+  const condition = Math.abs(netX) <= tolerance ? 'resonance' : netX > 0 ? 'inductive' : 'capacitive';
+  return {L,C,omega,XL,XC,netX,Z,Irms,Im,Vm,theta,phaseDeg,PF,P,Q,S,VR,VL,VC,f0,condition};
+}
+function setRlcError(id, messages) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!messages || !messages.length) {el.textContent='';el.classList.remove('visible');return;}
+  el.textContent = messages.join(' ');
+  el.classList.add('visible');
+}
+function conditionText(condition) {
+  if (condition === 'inductive') return 'BERSIFAT INDUKTIF';
+  if (condition === 'capacitive') return 'BERSIFAT KAPASITIF';
+  return 'RESONANSI SERI';
+}
+function conditionDescription(result) {
+  if (result.condition === 'inductive') return `XL (${rlcFormat(result.XL)} Ω) lebih besar daripada XC (${rlcFormat(result.XC)} Ω). Rangkaian bersifat induktif; arus tertinggal terhadap tegangan sebesar ${rlcFormat(result.phaseDeg)}°.`;
+  if (result.condition === 'capacitive') return `XC (${rlcFormat(result.XC)} Ω) lebih besar daripada XL (${rlcFormat(result.XL)} Ω). Rangkaian bersifat kapasitif; arus mendahului tegangan sebesar ${rlcFormat(Math.abs(result.phaseDeg))}°.`;
+  return `XL dan XC hampir sama. Reaktansi total mendekati nol, sehingga rangkaian berada pada kondisi resonansi seri dan arus sefase dengan tegangan.`;
+}
+function setConditionTag(element, result) {
+  element.textContent = conditionText(result.condition);
+  element.className = 'rlc-result-tag' + (result.condition==='inductive'?' inductive':result.condition==='capacitive'?' capacitive':'');
+}
+function updateRlcCalculatorOutputs(result) {
+  const map = {
+    outXL:rlcFormat(result.XL)+' Ω', outXC:rlcFormat(result.XC)+' Ω',
+    outZ:rlcFormat(result.Z)+' Ω', outI:rlcFormat(result.Irms)+' A',
+    outPhase:rlcFormat(result.phaseDeg)+'°', outPF:rlcFormat(result.PF,3),
+    outP:rlcFormat(result.P)+' W', outQ:rlcFormat(result.Q)+' var',
+    outS:rlcFormat(result.S)+' VA', outF0:rlcFormat(result.f0)+' Hz',
+    outVR:rlcFormat(result.VR)+' V', outVL:rlcFormat(result.VL)+' V', outVC:rlcFormat(result.VC)+' V'
+  };
+  Object.entries(map).forEach(([id,value])=>{document.getElementById(id).textContent=value;});
+  setConditionTag(document.getElementById('rlcConditionTag'),result);
+  document.getElementById('rlcCalculatorAnalysis').textContent = conditionDescription(result) + ` Daya aktif P = ${rlcFormat(result.P)} W, daya reaktif Q = ${rlcFormat(result.Q)} var, dan daya semu S = ${rlcFormat(result.S)} VA.`;
+  document.getElementById('rlcEquation').textContent = `XL = ωL = ${rlcFormat(result.XL)} Ω  |  XC = 1/(ωC) = ${rlcFormat(result.XC)} Ω  |  Z = √[R² + (XL − XC)²] = ${rlcFormat(result.Z)} Ω  |  Irms = Vrms/Z = ${rlcFormat(result.Irms)} A`;
+}
+function clearRlcCalculatorOutputs() {
+  ['outXL','outXC','outZ','outI','outPhase','outPF','outP','outQ','outS','outF0','outVR','outVL','outVC']
+    .forEach(id => { document.getElementById(id).textContent = '—'; });
+  const tag = document.getElementById('rlcConditionTag');
+  tag.textContent = 'INPUT TIDAK VALID';
+  tag.className = 'rlc-result-tag';
+  document.getElementById('rlcCalculatorAnalysis').textContent = 'Hasil belum dapat dihitung. Periksa kembali seluruh parameter.';
+  document.getElementById('rlcEquation').textContent = 'Perhitungan impedansi menunggu parameter yang valid.';
+}
+function clearRlcSimulationOutputs() {
+  ['simXL','simXC','simZ','simI','simPhase','simPF','rlcSampleTime','rlcSampleV','rlcSampleI','rlcSamplePhase']
+    .forEach(id => { document.getElementById(id).textContent = '—'; });
+  const tag = document.getElementById('simRlcCondition');
+  tag.textContent = 'INPUT TIDAK VALID';
+  tag.className = 'rlc-result-tag';
+  document.getElementById('simRlcAnalysis').textContent = 'Simulasi dihentikan sampai seluruh parameter valid.';
+}
+
+function updateRlcCalculatorView() {
+  const parsed = rlcReadInputs(rlcCalcIds);
+  setRlcError('calcRlcError',parsed.errors);
+  if (!parsed.valid) { clearRlcCalculatorOutputs(); return false; }
+  rlcParameters = {...parsed.values};
+  try {
+    rlcCalculated = calculateRLC(rlcParameters);
+    updateRlcCalculatorOutputs(rlcCalculated);
+    rlcSyncInputs(rlcCalcIds,rlcSimIds,rlcParameters);
+    setRlcError('simRlcError',[]);
+    updateRlcSimulationView(false);
+    return true;
+  } catch (error) {
+    setRlcError('calcRlcError',[error.message]);
+    return false;
+  }
+}
+function updateRlcSimulationView(syncCalculator=true) {
+  const parsed = rlcReadInputs(rlcSimIds);
+  setRlcError('simRlcError',parsed.errors);
+  if (!parsed.valid) {
+    rlcSimState.valid = false;
+    stopRlcAnimation();
+    setRlcSimStatus('INPUT TIDAK VALID','error');
+    clearRlcSimulationOutputs();
+    updateRlcSimButtons();
+    drawRlcWaveform();
+    return false;
+  }
+  try {
+    rlcParameters = {...parsed.values};
+    rlcCalculated = calculateRLC(rlcParameters);
+    rlcSimState.valid = true;
+    if (syncCalculator) rlcSyncInputs(rlcSimIds,rlcCalcIds,rlcParameters);
+    updateRlcCalculatorOutputs(rlcCalculated);
+    updateRlcSimOutputs(rlcCalculated);
+    drawRlcWaveform();
+    return true;
+  } catch (error) {
+    rlcSimState.valid = false;
+    stopRlcAnimation();
+    setRlcError('simRlcError',[error.message]);
+    setRlcSimStatus('INPUT TIDAK VALID','error');
+    clearRlcSimulationOutputs();
+    drawRlcWaveform();
+    updateRlcSimButtons();
+    return false;
+  }
+}
+function updateRlcSimOutputs(r) {
+  document.getElementById('simXL').textContent = rlcFormat(r.XL)+' Ω';
+  document.getElementById('simXC').textContent = rlcFormat(r.XC)+' Ω';
+  document.getElementById('simZ').textContent = rlcFormat(r.Z)+' Ω';
+  document.getElementById('simI').textContent = rlcFormat(r.Irms)+' A';
+  document.getElementById('simPhase').textContent = rlcFormat(r.phaseDeg)+'°';
+  document.getElementById('simPF').textContent = rlcFormat(r.PF,3);
+  document.getElementById('simRlcAnalysis').textContent = conditionDescription(r);
+  setConditionTag(document.getElementById('simRlcCondition'),r);
+}
+
+// Kalkulator: input langsung menghitung dan menyelaraskan parameter simulasi.
+Object.values(rlcCalcIds).forEach(id => {
+  document.getElementById(id).addEventListener('input',updateRlcCalculatorView);
+  document.getElementById(id).addEventListener('change',updateRlcCalculatorView);
+});
+// Simulasi: parameter dapat diubah dari panel simulasi dan disinkronkan kembali ke kalkulator.
+Object.values(rlcSimIds).forEach(id => {
+  document.getElementById(id).addEventListener('input',() => updateRlcSimulationView(true));
+  document.getElementById(id).addEventListener('change',() => updateRlcSimulationView(true));
+});
+document.getElementById('resetRlcCalculator').addEventListener('click',() => {
+  for (const key of Object.keys(rlcCalcIds)) document.getElementById(rlcCalcIds[key]).value = String(RLC_DEFAULTS[key]);
+  rlcSyncInputs(rlcCalcIds,rlcSimIds,RLC_DEFAULTS);
+  updateRlcCalculatorView();
+});
+document.getElementById('useRlcSimulation').addEventListener('click',() => {
+  if (updateRlcCalculatorView()) {
+    rlcSyncInputs(rlcCalcIds,rlcSimIds,rlcParameters);
+    showPage('rlcSimulation');
+  }
+});
+
+/* =====================================================
+   SIMULASI GELOMBANG RLC
+===================================================== */
+function resizeRlcCanvas() {
+  const rect = rlcCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = window.devicePixelRatio || 1;
+  rlcCanvas.width = Math.round(rect.width*dpr);
+  rlcCanvas.height = Math.round(rect.height*dpr);
+  rlcCtx.setTransform(dpr,0,0,dpr,0,0);
+  drawRlcWaveform();
+}
+function rlcWaveGeometry() {
+  const width = rlcCanvas.clientWidth, height = rlcCanvas.clientHeight;
+  const left = 55, right = width-18, top = 22, bottom = height-32;
+  return {width,height,left,right,top,bottom,plotWidth:right-left,plotHeight:bottom-top,centerY:(top+bottom)/2};
+}
+function rlcVoltageAt(time) {
+  const r = rlcCalculated;
+  return r.Vm * Math.sin(r.omega*time);
+}
+function rlcCurrentAt(time) {
+  const r = rlcCalculated;
+  // Tegangan sumber dijadikan referensi 0°. Arus memiliki fase -theta.
+  return r.Im * Math.sin(r.omega*time-r.theta);
+}
+function drawRlcWaveform() {
+  if (!rlcCanvas || !rlcCtx) return;
+  const g = rlcWaveGeometry();
+  const {width,height,left,right,top,bottom,plotWidth,plotHeight,centerY} = g;
+  if (!width || !height || plotWidth<=0 || plotHeight<=0) return;
+  rlcCtx.clearRect(0,0,width,height);
+  rlcCtx.fillStyle = '#fbf7ee';
+  rlcCtx.fillRect(0,0,width,height);
+  if (!rlcSimState.valid || !rlcCalculated) {
+    rlcCtx.fillStyle='#bd5865';rlcCtx.font='600 12px Arial';rlcCtx.textAlign='center';
+    rlcCtx.fillText('PARAMETER TIDAK VALID',left+plotWidth/2,centerY-4);
+    rlcCtx.font='10px Arial';rlcCtx.fillText('Periksa kembali nilai R, L, C, tegangan, dan frekuensi',left+plotWidth/2,centerY+15);
+    return;
+  }
+  const r = rlcCalculated;
+  const period = 1/rlcParameters.frequency;
+  const visibleDuration = 2*period;
+  const viewStart = rlcSimState.time;
+  const viewEnd = viewStart+visibleDuration;
+  const amp = plotHeight*.36;
+  const xAt = time => left+((time-viewStart)/visibleDuration)*plotWidth;
+  const yAt = normalized => centerY-normalized*amp;
+
+  // Grid dan sumbu dengan skala normalisasi untuk membandingkan beda fase.
+  rlcCtx.save();
+  rlcCtx.strokeStyle='#e8e2d7';rlcCtx.lineWidth=.7;
+  for(let i=0;i<=4;i++){
+    const x=left+plotWidth*i/4, y=top+plotHeight*i/4;
+    rlcCtx.beginPath();rlcCtx.moveTo(x,top);rlcCtx.lineTo(x,bottom);rlcCtx.stroke();
+    rlcCtx.beginPath();rlcCtx.moveTo(left,y);rlcCtx.lineTo(right,y);rlcCtx.stroke();
+  }
+  rlcCtx.strokeStyle='#59636b';rlcCtx.lineWidth=1.1;
+  rlcCtx.beginPath();rlcCtx.moveTo(left,top-5);rlcCtx.lineTo(left,bottom+3);rlcCtx.moveTo(left,centerY);rlcCtx.lineTo(right+4,centerY);rlcCtx.stroke();
+  rlcCtx.fillStyle='#67727b';rlcCtx.font='9px Arial';rlcCtx.textAlign='right';
+  [['+1',top+3],['0',centerY+3],['−1',bottom+3]].forEach(([label,y])=>rlcCtx.fillText(label,left-8,y));
+  rlcCtx.restore();
+
+  // Tegangan sumber (biru kehijauan) dan arus (jingga), masing-masing dinormalisasi terhadap puncaknya.
+  const samples=Math.max(400,Math.floor(plotWidth*2));
+  const curves=[
+    {fn:rlcVoltageAt,peak:r.Vm,color:'#368e96',width:2.5},
+    {fn:rlcCurrentAt,peak:r.Im,color:'#d28b45',width:2.3}
+  ];
+  curves.forEach(curve=>{
+    rlcCtx.save();rlcCtx.beginPath();rlcCtx.strokeStyle=curve.color;rlcCtx.lineWidth=curve.width;
+    for(let i=0;i<=samples;i++){
+      const ratio=i/samples,time=viewStart+ratio*visibleDuration;
+      const normalized=curve.fn(time)/curve.peak;
+      const x=left+ratio*plotWidth,y=yAt(normalized);
+      if(i===0)rlcCtx.moveTo(x,y);else rlcCtx.lineTo(x,y);
+    }
+    rlcCtx.stroke();rlcCtx.restore();
+  });
+
+  // Kursor pengukuran dapat digeser saat jeda. Garis vertikal menunjukkan waktu,
+  // sedangkan dua bulatan menempel pada kurva tegangan dan arus di waktu yang sama.
+  const markerTime=viewStart+visibleDuration*rlcSimState.cursorPosition;
+  const markerX=left+plotWidth*rlcSimState.cursorPosition;
+  const vActual=rlcVoltageAt(markerTime);
+  const iActual=rlcCurrentAt(markerTime);
+  const vNorm=vActual/r.Vm;
+  const iNorm=iActual/r.Im;
+  const vY=yAt(vNorm);
+  const iY=yAt(iNorm);
+  rlcCtx.save();
+  rlcCtx.strokeStyle='#253b61aa';rlcCtx.lineWidth=1.1;rlcCtx.setLineDash([4,4]);
+  rlcCtx.beginPath();rlcCtx.moveTo(markerX,top);rlcCtx.lineTo(markerX,bottom);rlcCtx.stroke();
+  rlcCtx.setLineDash([]);
+  // Garis bantu horizontal dari sumbu Y menuju titik ukur.
+  rlcCtx.globalAlpha=.58;
+  rlcCtx.strokeStyle='#368e96';rlcCtx.beginPath();rlcCtx.moveTo(left,vY);rlcCtx.lineTo(markerX,vY);rlcCtx.stroke();
+  rlcCtx.strokeStyle='#d28b45';rlcCtx.beginPath();rlcCtx.moveTo(left,iY);rlcCtx.lineTo(markerX,iY);rlcCtx.stroke();
+  rlcCtx.globalAlpha=1;
+  // Bulatan biru-hijau = v(t), bulatan oranye = i(t).
+  [[vY,'#368e96'],[iY,'#d28b45']].forEach(([pointY,color])=>{
+    rlcCtx.shadowColor=color;rlcCtx.shadowBlur=9;
+    rlcCtx.fillStyle=color;rlcCtx.strokeStyle='#fff';rlcCtx.lineWidth=2;
+    rlcCtx.beginPath();rlcCtx.arc(markerX,pointY,6.5,0,Math.PI*2);rlcCtx.fill();rlcCtx.stroke();
+    rlcCtx.shadowBlur=0;
+  });
+  // Pegangan kecil pada sumbu nol agar posisi kursor mudah ditemukan.
+  rlcCtx.fillStyle='#253b61';rlcCtx.strokeStyle='#fff';rlcCtx.lineWidth=1.5;
+  rlcCtx.beginPath();rlcCtx.arc(markerX,centerY,4.2,0,Math.PI*2);rlcCtx.fill();rlcCtx.stroke();
+  rlcCtx.restore();
+
+  // Skala waktu bergerak mengikuti waktu simulasi.
+  rlcCtx.save();rlcCtx.fillStyle='#67727b';rlcCtx.font='9px Arial';rlcCtx.textAlign='center';
+  for(let i=0;i<=4;i++){
+    const time=viewStart+visibleDuration*i/4,x=left+plotWidth*i/4;
+    rlcCtx.fillText(`${rlcFormat(time*1000,1)} ms`,x,height-10);
+  }
+  rlcCtx.restore();
+
+  document.getElementById('rlcTimeDisplay').textContent=rlcFormat(viewStart,3)+' s';
+  document.getElementById('rlcSampleTime').textContent=rlcFormat(markerTime*1000)+' ms';
+  document.getElementById('rlcSampleV').textContent=rlcFormat(vActual)+' V';
+  document.getElementById('rlcSampleI').textContent=rlcFormat(iActual)+' A';
+  document.getElementById('rlcSamplePhase').textContent=rlcFormat(r.phaseDeg)+'°';
+  document.getElementById('rlcCursorPositionLabel').textContent=Math.round(rlcSimState.cursorPosition*100)+'%';
+  rlcCursorSlider.value=String(Math.round(rlcSimState.cursorPosition*1000));
+}
+function setRlcCursorPosition(position) {
+  if (!rlcSimState.valid || rlcSimState.running) return;
+  rlcSimState.cursorPosition=Math.max(0,Math.min(1,position));
+  rlcCursorSlider.value=String(Math.round(rlcSimState.cursorPosition*1000));
+  drawRlcWaveform();
+}
+
+// Slider dan drag langsung pada grafik memakai posisi waktu yang sama untuk kedua kurva.
+rlcCursorSlider.addEventListener('input',event=>{
+  if (!rlcSimState.valid || rlcSimState.running) return;
+  setRlcCursorPosition(Number(event.target.value)/1000);
+});
+function moveRlcCursorFromPointer(event) {
+  const rect=rlcCanvas.getBoundingClientRect();
+  const left=55, right=rect.width-18;
+  const x=event.clientX-rect.left;
+  setRlcCursorPosition((x-left)/(right-left));
+}
+rlcCanvas.addEventListener('pointerdown',event=>{
+  if (!rlcSimState.valid || rlcSimState.running) return;
+  const rect=rlcCanvas.getBoundingClientRect();
+  const x=event.clientX-rect.left;
+  if (x<55 || x>rect.width-18) return;
+  rlcSimState.draggingCursor=true;
+  rlcCanvas.setPointerCapture(event.pointerId);
+  moveRlcCursorFromPointer(event);
+});
+rlcCanvas.addEventListener('pointermove',event=>{
+  if (rlcSimState.draggingCursor) moveRlcCursorFromPointer(event);
+});
+function stopRlcCursorDragging(){rlcSimState.draggingCursor=false;}
+rlcCanvas.addEventListener('pointerup',stopRlcCursorDragging);
+rlcCanvas.addEventListener('pointercancel',stopRlcCursorDragging);
+rlcCanvas.addEventListener('lostpointercapture',stopRlcCursorDragging);
+
+function updateRlcSimButtons() {
+  document.getElementById('rlcStart').disabled=!rlcSimState.valid||rlcSimState.running;
+  document.getElementById('rlcPause').disabled=!rlcSimState.valid||!rlcSimState.running;
+  document.getElementById('rlcSpeedValue').textContent=rlcFormat(rlcSimState.speed,2)+'×';
+  rlcCursorSlider.disabled=!rlcSimState.valid||rlcSimState.running;
+  rlcCanvas.classList.toggle('cursor-locked',rlcSimState.running);
+}
+function setRlcSimStatus(text,mode='paused') {
+  const el=document.getElementById('rlcSimStatus');
+  const color=mode==='running'?'#399b69':mode==='error'?'#bd5865':'#d49a56';
+  el.className='sim-status '+mode;
+  el.innerHTML=`<span class="status-dot" style="background:${color}"></span>${text}`;
+}
+function rlcAnimationFrame(timestamp) {
+  if(!rlcSimState.running||!rlcSimState.valid)return;
+  if(rlcSimState.lastFrame===null)rlcSimState.lastFrame=timestamp;
+  const dt=Math.min((timestamp-rlcSimState.lastFrame)/1000,.05);
+  rlcSimState.lastFrame=timestamp;
+  // 1× = 0,5 siklus visual per detik; frekuensi listrik tetap tidak diubah.
+  rlcSimState.time += dt*0.5*rlcSimState.speed/rlcParameters.frequency;
+  drawRlcWaveform();
+  rlcSimState.animationId=requestAnimationFrame(rlcAnimationFrame);
+}
+function startRlcAnimation() {
+  if(!updateRlcSimulationView(true))return;
+  if(rlcSimState.running)return;
+  rlcSimState.running=true;rlcSimState.lastFrame=null;
+  setRlcSimStatus('BERJALAN','running');updateRlcSimButtons();
+  rlcSimState.animationId=requestAnimationFrame(rlcAnimationFrame);
+}
+function stopRlcAnimation() {
+  rlcSimState.running=false;rlcSimState.lastFrame=null;
+  if(rlcSimState.animationId!==null){cancelAnimationFrame(rlcSimState.animationId);rlcSimState.animationId=null;}
+}
+function pauseRlcAnimation() {
+  stopRlcAnimation();setRlcSimStatus('DIJEDA · SIAP DILANJUTKAN');updateRlcSimButtons();drawRlcWaveform();
+}
+function resetRlcAnimation() {
+  stopRlcAnimation();rlcSimState.time=0;rlcSimState.cursorPosition=0.5;rlcSimState.draggingCursor=false;
+  setRlcSimStatus('DIJEDA · DISETEL ULANG');updateRlcSimButtons();drawRlcWaveform();
+}
+document.getElementById('rlcStart').addEventListener('click',startRlcAnimation);
+document.getElementById('rlcPause').addEventListener('click',pauseRlcAnimation);
+document.getElementById('rlcReset').addEventListener('click',resetRlcAnimation);
+document.getElementById('rlcSpeed').addEventListener('input',event=>{
+  rlcSimState.speed=Number(event.target.value);updateRlcSimButtons();
+});
+window.addEventListener('resize',resizeRlcCanvas);
+
+// Sinkronisasi nilai awal calculator dan simulator.
+rlcSyncInputs(rlcCalcIds,rlcSimIds,RLC_DEFAULTS);
+updateRlcCalculatorView();
+updateRlcSimulationView(false);
+updateRlcSimButtons();
+setRlcSimStatus('DIJEDA · SIAP DIMULAI');
+requestAnimationFrame(resizeRlcCanvas);
+</script>
+
+</body>
+</html>
